@@ -12,6 +12,7 @@ interface SudokuBoardGridProps {
   tone: (index: number) => CellTone
   notes?: number[][]
   label: string
+  cellLabel?: (row: number, column: number, value: number) => string
 }
 
 const rowOf = (index: number) => Math.floor(index / 9)
@@ -40,7 +41,7 @@ const toneClass: Record<CellTone, string> = {
   error: "font-semibold text-red-600",
 }
 
-export function SudokuBoardGrid({ values, selected, onSelect, onInput, tone, notes, label }: SudokuBoardGridProps) {
+export function SudokuBoardGrid({ values, selected, onSelect, onInput, tone, notes, label, cellLabel }: SudokuBoardGridProps) {
   const cellRefs = useRef<Array<HTMLButtonElement | null>>([])
   const gridRef = useRef<HTMLDivElement>(null)
 
@@ -104,7 +105,7 @@ export function SudokuBoardGrid({ values, selected, onSelect, onInput, tone, not
             type="button"
             role="gridcell"
             aria-selected={isSelected}
-            aria-label={`Row ${row + 1}, column ${col + 1}: ${value || (cellNotes.length ? `notes ${cellNotes.join(" ")}` : "empty")}`}
+            aria-label={cellLabel ? cellLabel(row + 1, col + 1, value) : `Row ${row + 1}, column ${col + 1}: ${value || (cellNotes.length ? `notes ${cellNotes.join(" ")}` : "empty")}`}
             ref={(element) => {
               cellRefs.current[index] = element
             }}

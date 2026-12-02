@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -24,7 +24,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -40,7 +40,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.sudokustudio.app/play" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/play" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/play" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -103,7 +103,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/printable-sudoku" />
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -112,7 +112,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/printable-sudoku" />
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -121,7 +121,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/printable-sudoku" />
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -153,13 +153,38 @@
   </url>
   <url>
     <loc>https://www.sudokustudio.app/daily-sudoku</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/sudoku-solver</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/word-sudoku</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/159-sudoku-rule</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/sudoku-rules-pdf</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/sudoku-rules-bangla</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/es/sudoku-facil</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/sudoku-practice</loc>
@@ -178,7 +203,7 @@
   </url>
   <url>
     <loc>https://www.sudokustudio.app/sitemap</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.3</priority>
   </url>
   <url>

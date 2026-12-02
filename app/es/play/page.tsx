@@ -53,6 +53,7 @@ export default function EsPlayPage() {
           <div>
             <h2 className="text-2xl font-semibold text-slate-950">Aprende mientras juegas</h2>
             <ul className="mt-3 list-disc space-y-1 pl-6">
+              <li><Link href="/es/sudoku-facil" className="font-medium text-blue-700 underline underline-offset-4">Sudoku fácil con pistas paso a paso</Link>, tres tableros para empezar.</li>
               <li><Link href="/es/how-to-play-sudoku" className="font-medium text-blue-700 underline underline-offset-4">Cómo jugar Sudoku</Link>, guía paso a paso para principiantes.</li>
               <li><Link href="/es/sudoku-rules" className="font-medium text-blue-700 underline underline-offset-4">Reglas de Sudoku</Link> explicadas con ejemplos.</li>
               <li><Link href="/es/printable-sudoku" className="font-medium text-blue-700 underline underline-offset-4">Sudoku imprimible</Link> en PDF con respuestas.</li>

@@ -60,6 +60,25 @@ export function generatePrintableSudokuPdf(level: PrintableLevel): Buffer {
   return buildPdf(pageStreams)
 }
 
+export function generateSudokuRulesPdf(): Buffer {
+  const puzzle = createPuzzle("Practice puzzle", "easy", 1)
+  return buildPdf([
+    [
+      text("Sudoku Rules and Practice", 72, 742, 22),
+      text("Fill each empty square with a digit from 1 to 9. Keep all given digits.", 72, 710, 11),
+      text("1. Each row must contain each digit exactly once.", 72, 686, 11),
+      text("2. Each column must contain each digit exactly once.", 72, 667, 11),
+      text("3. Each bold 3x3 box must contain each digit exactly once.", 72, 648, 11),
+      text("Pick a row that is nearly full. List its missing digits. For each empty", 72, 619, 11),
+      text("square, cross off any digit already in its column or box.", 72, 602, 11),
+      text("Try the puzzle below. The answer is on the second page.", 72, 569, 11),
+      drawGrid(108, 146, 44, puzzle.grid, 17),
+      text("SudokuStudio  |  sudokustudio.app", 72, 56, 10),
+    ].join("\n"),
+    drawSolutionPage(puzzle, 1, false),
+  ])
+}
+
 function createPuzzle(difficulty: string, level: SudokuDifficulty, seed: number): SudokuPuzzle {
   const { puzzle, solution } = generateSudokuPuzzle(level)
   const grid = puzzle.map((row) => row.map((value) => value ?? 0))

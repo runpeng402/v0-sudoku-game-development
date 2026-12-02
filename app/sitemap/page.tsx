@@ -20,6 +20,8 @@ const groups = [
       ["/play", "Play Sudoku Online"],
       ["/daily-sudoku", "Daily Sudoku"],
       ["/sudoku-solver", "Sudoku Solver"],
+      ["/word-sudoku", "Word Sudoku"],
+      ["/es/sudoku-facil", "Sudoku fácil gratis"],
     ],
   },
   {
@@ -29,6 +31,8 @@ const groups = [
       ["/zh/how-to-play-sudoku", "数独怎么玩"],
       ["/es/how-to-play-sudoku", "Cómo jugar Sudoku"],
       ["/sudoku-rules", "Sudoku Rules"],
+      ["/159-sudoku-rule", "159 Sudoku Rule"],
+      ["/sudoku-rules-bangla", "Sudoku Rules in Bangla"],
       ["/zh/sudoku-rules", "数独规则"],
       ["/es/sudoku-rules", "Reglas de Sudoku"],
       ["/strategies", "Sudoku Strategies"],
@@ -43,6 +47,7 @@ const groups = [
     title: "Printable Sudoku",
     links: [
       ["/printable-sudoku", "Printable Sudoku PDF"],
+      ["/sudoku-rules-pdf", "Sudoku Rules PDF"],
       ["/zh/printable-sudoku", "可打印数独 PDF"],
       ["/es/printable-sudoku", "Sudoku imprimible PDF"],
       ["/printable-sudoku/easy", "Easy Printable Sudoku"],

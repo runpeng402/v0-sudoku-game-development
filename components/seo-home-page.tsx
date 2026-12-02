@@ -157,6 +157,18 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
                 </Link>
               ))}
             </div>
+            {locale === "en" && (
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <li><Link className="text-blue-700 underline" href="/word-sudoku">Play Word Sudoku</Link></li>
+                <li><Link className="text-blue-700 underline" href="/159-sudoku-rule">Practice the 159 Sudoku rule</Link></li>
+                <li><Link className="text-blue-700 underline" href="/sudoku-rules-pdf">Sudoku rules PDF</Link></li>
+                <li><Link className="text-blue-700 underline" href="/sudoku-rules-bangla"><span lang="bn">বাংলায় সুডোকুর নিয়ম</span></Link></li>
+                <li><Link className="text-blue-700 underline" href="/es/sudoku-facil"><span lang="es">Sudoku fácil gratis</span></Link></li>
+              </ul>
+            )}
+            {locale === "es" && (
+              <p className="mt-5 text-sm"><Link className="text-blue-700 underline" href="/es/sudoku-facil">Sudoku fácil gratis con pistas</Link></p>
+            )}
           </div>
         </section>
 
