@@ -100,7 +100,7 @@ export default function TechniqueGuidePage({ params }: { params: { slug: string 
           <p className="mt-5 text-lg leading-8 text-gray-700">{guide.summary}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild>
-              <Link href={`/sudoku-practice?topic=${guide.practiceTopic}`}>Practice {guide.name.split(" (")[0]}</Link>
+              <Link href={`/sudoku-practice#topic-${guide.practiceTopic}`}>Practice {guide.name.split(" (")[0]}</Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/play">Play Sudoku with hints</Link>
@@ -181,7 +181,7 @@ export default function TechniqueGuidePage({ params }: { params: { slug: string 
             </p>
             <div className="mt-4">
               <Button asChild>
-                <Link href={`/sudoku-practice?topic=${guide.practiceTopic}`}>Start the exercises</Link>
+                <Link href={`/sudoku-practice#topic-${guide.practiceTopic}`}>Start the exercises</Link>
               </Button>
             </div>
           </section>

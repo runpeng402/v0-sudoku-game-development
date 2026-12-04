@@ -204,7 +204,7 @@ export default function PrintableTopicPage({ params }: { params: { topic: string
           <p className="mt-6 text-lg leading-8 text-gray-700">{topic.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href={`/api/printable-sudoku?level=${topic.downloadLevel}`} prefetch={false}>
+              <Link href={`/api/printable-sudoku?level=${topic.downloadLevel}`} prefetch={false} rel="nofollow">
                 <Download className="mr-2 h-5 w-5" />
                 {topic.downloadLabel}
               </Link>

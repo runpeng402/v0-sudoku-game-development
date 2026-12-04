@@ -51,7 +51,7 @@ export function PrintableSudokuDownloads({ locale }: PrintableSudokuDownloadsPro
             <h2 className="text-2xl font-semibold text-gray-950">{title}</h2>
             <p className="mt-3 text-gray-700">{description}</p>
             <Button asChild variant="outline" className="mt-5">
-              <Link href={`/api/printable-sudoku?level=${level}`} prefetch={false}>
+              <Link href={`/api/printable-sudoku?level=${level}`} prefetch={false} rel="nofollow">
                 <Download className="mr-2 h-4 w-4" />
                 {label}
               </Link>

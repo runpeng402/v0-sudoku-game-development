@@ -48,13 +48,14 @@ export function SeoNavigation() {
         <div className="flex flex-wrap items-center gap-3 md:justify-end">
           <Link
             href={localizedPath(locale, "/user-center")}
+            rel="nofollow"
             className="flex items-center gap-1.5 rounded border border-gray-200 px-3 py-1 text-sm font-medium text-gray-600 hover:border-blue-200 hover:text-blue-700"
           >
             <UserCircle className="h-4 w-4" />
             {accountLabel}
           </Link>
           <div className="hidden h-7 w-px bg-gray-200 md:block" />
-          <SeoLanguageLinks locale={locale} path={translatedPages.has(path) ? path : "/"} />
+          <SeoLanguageLinks locale={locale} path={translatedPages.has(path) ? path : "/"} homeOnly={path === "/play" ? ["zh"] : []} />
         </div>
       </div>
     </nav>
