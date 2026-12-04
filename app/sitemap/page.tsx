@@ -32,7 +32,6 @@ const groups = [
       ["/es/how-to-play-sudoku", "Cómo jugar Sudoku"],
       ["/sudoku-rules", "Sudoku Rules"],
       ["/159-sudoku-rule", "159 Sudoku Rule"],
-      ["/sudoku-rules-bangla", "Sudoku Rules in Bangla"],
       ["/zh/sudoku-rules", "数独规则"],
       ["/es/sudoku-rules", "Reglas de Sudoku"],
       ["/strategies", "Sudoku Strategies"],

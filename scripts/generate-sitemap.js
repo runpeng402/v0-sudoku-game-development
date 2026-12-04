@@ -32,7 +32,6 @@ const pages = [
   { path: "/word-sudoku", locales: ["en"], files: ["app/word-sudoku/page.tsx", "components/word-sudoku-game.tsx", "lib/word-sudoku-puzzles.json"], priority: "0.7" },
   { path: "/159-sudoku-rule", locales: ["en"], files: ["app/159-sudoku-rule/page.tsx", "components/sudoku-rule-quiz.tsx"], priority: "0.7" },
   { path: "/sudoku-rules-pdf", locales: ["en"], files: ["app/sudoku-rules-pdf/page.tsx", "lib/printable-sudoku-pdf.ts"], priority: "0.7" },
-  { path: "/sudoku-rules-bangla", locales: ["en"], files: ["app/sudoku-rules-bangla/page.tsx", "components/sudoku-rule-quiz.tsx"], priority: "0.7" },
   { path: "/es/sudoku-facil", locales: ["en"], files: ["app/es/sudoku-facil/page.tsx", "components/sudoku-easy-lesson.tsx", "lib/sudoku-easy-lesson.ts"], priority: "0.7" },
   { path: "/sudoku-practice", locales: ["en"], files: ["app/sudoku-practice/page.tsx", "components/sudoku-training.tsx", "lib/sudoku-training-exercises.json"], priority: "0.8" },
   { path: "/variants", locales: ["en"], files: ["app/variants/page.tsx", "components/variants-page.tsx"], priority: "0.6" },

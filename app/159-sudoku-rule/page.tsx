@@ -54,7 +54,40 @@ export default function Sudoku159RulePage() {
           <ExampleRow cells={[null, null, null, null, null, null, null, null, 9]} />
         </SudokuRuleQuiz>
       </section>
-      <Link href="/sudoku-rules" className="font-medium text-blue-700 underline">Review the classic Sudoku rules</Link>
+      <section className="space-y-4 leading-7 text-slate-700">
+        <h2 className="text-xl font-semibold text-slate-950">How the 159 rule works</h2>
+        <p>Number the columns 1 to 9 from left to right. In every row, the digit in column 1 is the column number where that row’s 1 sits. The digit in column 5 is the column number of the row’s 5, and the digit in column 9 is the column number of the row’s 9.</p>
+        <p>The rule works in both directions. If a row has 7 in column 1, the 1 must be in column 7. If you already know the 1 is in column 7, column 1 must contain 7. Each row still holds 1 to 9 exactly once, and the column and 3×3 box rules are unchanged.</p>
+      </section>
+      <section className="space-y-4 leading-7 text-slate-700">
+        <h2 className="text-xl font-semibold text-slate-950">Solving tips for 159 Sudoku</h2>
+        <ul className="list-disc space-y-2 pl-5">
+          <li><strong>Translate every clue in columns 1, 5 and 9.</strong> A given digit there is also a placement for 1, 5 or 9 somewhere else in the row. Fill in those placements first.</li>
+          <li><strong>Use eliminations both ways.</strong> If the row’s 1 cannot go in column 4, then column 1 cannot contain 4. If column 9 cannot hold 3, the 9 cannot sit in column 3.</li>
+          <li><strong>Watch the self-pointing cases.</strong> A 1 in column 1, a 5 in column 5, or a 9 in column 9 points to its own square. That is allowed and often breaks a row open.</li>
+          <li><strong>Combine with normal scanning.</strong> The clue columns still follow the column rule, so each digit appears in column 1 only once. That limits where the 1s can sit across all nine rows.</li>
+        </ul>
+      </section>
+      <section className="space-y-4 leading-7 text-slate-700">
+        <h2 className="text-xl font-semibold text-slate-950">Questions about the 159 rule</h2>
+        <div>
+          <h3 className="font-semibold text-slate-950">Is 159 Sudoku harder than classic Sudoku?</h3>
+          <p>Puzzles usually start with fewer givens because the extra rule supplies information. Once you read columns 1, 5 and 9 as positions, most steps feel like classic scanning.</p>
+        </div>
+        <div>
+          <h3 className="font-semibold text-slate-950">Does the rule apply to every row?</h3>
+          <p>Yes. All nine rows follow it. Some puzzles also apply the same idea to rows 1, 5 and 9 for columns, but only when the puzzle states that rule.</p>
+        </div>
+        <div>
+          <h3 className="font-semibold text-slate-950">Can I practice classic Sudoku first?</h3>
+          <p>Yes. If rows, columns and boxes still feel new, start with <Link href="/how-to-play-sudoku" className="text-blue-700 underline">how to play Sudoku</Link> or an <Link href="/play" className="text-blue-700 underline">easy online puzzle</Link>.</p>
+        </div>
+      </section>
+      <p className="flex flex-wrap gap-x-5 gap-y-2">
+        <Link href="/sudoku-rules" className="font-medium text-blue-700 underline">Review the classic Sudoku rules</Link>
+        <Link href="/variants" className="font-medium text-blue-700 underline">Explore other Sudoku variants</Link>
+        <Link href="/word-sudoku" className="font-medium text-blue-700 underline">Try Word Sudoku</Link>
+      </p>
     </main>
   )
 }

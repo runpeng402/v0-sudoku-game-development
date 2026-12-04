@@ -181,7 +181,10 @@ export default function SudokuRulesPage() {
             Mini Sudoku for kids works the same way with smaller numbers: a 4x4 grid uses 1 to 4 with 2x2 boxes, and a
             6x6 grid uses 1 to 6 with 2x3 boxes. Variants add one extra rule on top of the three: Diagonal Sudoku adds
             the diagonals, Killer Sudoku adds cages whose digits must add up to a total, and Jigsaw Sudoku replaces the
-            boxes with irregular shapes. See all <Link href="/variants" className={link}>Sudoku variants and their rules</Link>.
+            boxes with irregular shapes. See all <Link href="/variants" className={link}>Sudoku variants and their rules</Link>,
+            learn the <Link href="/159-sudoku-rule" className={link}>159 Sudoku rule</Link>, or try{" "}
+            <Link href="/word-sudoku" className={link}>Word Sudoku</Link>, which uses letters instead of digits. To keep
+            the rules on paper, download the <Link href="/sudoku-rules-pdf" className={link}>Sudoku rules PDF</Link>.
           </p>
 
           <h2>FAQ about Sudoku rules</h2>
