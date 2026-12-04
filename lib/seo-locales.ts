@@ -77,7 +77,7 @@ export const homeCopy = {
   },
   zh: {
     title: "免费在线数独：简单到困难难度，带提示和入门教程 | SudokuStudio",
-    description: "在线玩免费数独，包含简单、中等和困难难度。无需下载，支持提示、规则教程和可打印数独。",
+    description: "免费在线玩数独，提供简单、中等和困难三种难度，无需注册和下载。卡住时可以获得讲解思路的提示，还能学习数独规则、解题技巧，并下载带答案的可打印数独 PDF。",
     h1: "免费在线数独",
     subtitle: "在线游玩简单、中等和困难难度数独，支持提示和入门教程。",
     intro: "SudokuStudio 提供清爽的在线数独体验，帮助你练习解题、学习规则，并使用可打印题目离线练习。",
@@ -149,7 +149,7 @@ export const pageCopy = {
     },
     zh: {
       title: "数独怎么玩：适合初学者的步骤教程 | SudokuStudio",
-      description: "用简单规则和步骤示例学习数独怎么玩，了解行、列、宫的限制，并通过在线题目练习。",
+      description: "数独怎么玩？本教程用简单步骤讲清数独规则：每行、每列、每个 3x3 宫都填入 1 到 9 且不重复。从理解目标、检查行列宫、寻找线索多的位置到避免猜测，四步带你入门，学完即可在线免费练习简单数独。",
       h1: "数独怎么玩",
       intro: "数独是逻辑谜题。目标是在 9x9 方格中填入 1 到 9，让每一行、每一列、每个 3x3 宫都不重复。",
       sections: [
@@ -169,6 +169,11 @@ export const pageCopy = {
         ["2. Revisa filas, columnas y cajas", "Antes de colocar un número, comprueba que no aparezca en la misma fila, columna o caja 3x3."],
         ["3. Empieza por zonas fáciles", "Busca filas, columnas o cajas con muchos números dados. Suelen mostrar el siguiente movimiento."],
         ["4. Evita adivinar", "Resolver bien Sudoku se basa en eliminación. Si no estás seguro, usa notas y sigue observando."],
+        ["5. Usa notas (candidatos)", "Escribe en pequeño los números posibles de cada casilla vacía. Cuando una casilla se queda con un solo candidato, ese es su número. Al colocarlo, bórralo de las notas de su fila, columna y caja."],
+        ["6. Busca el único lugar de un número", "Elige un número, por ejemplo el 7, y recorre una caja. Si solo hay una casilla donde puede ir sin repetirse en su fila o columna, colócalo ahí aunque esa casilla tenga otros candidatos. Esta técnica se llama único oculto."],
+        ["7. Ejemplo rápido", "Imagina una fila con 1, 2, 3, 4, 6, 7, 8 y 9 ya escritos. Solo falta el 5, así que la casilla vacía debe ser 5. Los sudokus fáciles se resuelven casi siempre con pasos así de directos."],
+        ["8. Errores comunes", "Los fallos más habituales son olvidar revisar la caja 3x3, escribir un número sin comprobar la columna y adivinar cuando el tablero parece bloqueado. Si te atascas, vuelve a revisar las casillas con menos candidatos."],
+        ["9. Cómo seguir mejorando", "Cuando domines el nivel fácil, pasa al medio y aprende técnicas como pares desnudos, candidatos bloqueados y X-Wing en la página de estrategias. Jugar un sudoku al día es la forma más sencilla de progresar."],
       ],
     },
   },
@@ -189,7 +194,7 @@ export const pageCopy = {
     },
     zh: {
       title: "数独规则说明：初学者也能快速理解 | SudokuStudio",
-      description: "快速理解数独的基本规则：每行、每列、每个 3x3 宫都必须包含 1 到 9 且不能重复。",
+      description: "数独规则说明：在 9x9 方格中填入 1 到 9，使每一行、每一列和每个 3x3 宫里的数字都不重复。分别讲解行规则、列规则、宫规则和什么是有效填数，适合第一次接触数独的初学者和孩子。",
       h1: "数独规则说明",
       intro: "数独规则很简单：每一行、每一列、每个 3x3 宫都必须包含 1 到 9，且每个数字只能出现一次。",
       sections: [
@@ -209,6 +214,11 @@ export const pageCopy = {
         ["Columnas", "Cada columna vertical debe contener 1 a 9 sin repetir números."],
         ["Cajas 3x3", "Cada caja pequeña de 3x3 también debe contener 1 a 9 una vez."],
         ["Movimientos válidos", "Un movimiento es válido solo si cumple las tres reglas al mismo tiempo."],
+        ["Números iniciales", "Los números que trae el tablero al empezar se llaman pistas y no se pueden cambiar. Solo rellenas las casillas vacías."],
+        ["Una sola solución", "Un sudoku bien construido tiene exactamente una solución. Por eso no hace falta adivinar: cada número se puede deducir con lógica a partir de las pistas."],
+        ["No es matemática", "Los números del 1 al 9 son solo símbolos. No se suman ni se multiplican; podrías jugar igual con letras o colores. Lo importante es que no se repitan."],
+        ["Ejemplo de regla", "Si una caja 3x3 ya tiene un 4 y la fila de una casilla vacía también tiene un 8, esa casilla no puede ser ni 4 ni 8. Revisar las tres zonas a la vez es la base de todas las técnicas."],
+        ["Preguntas frecuentes", "¿Cuántas casillas tiene un sudoku? 81, en 9 filas, 9 columnas y 9 cajas. ¿Se puede repetir un número en diagonal? En el sudoku clásico sí; solo las variantes como el sudoku diagonal añaden esa regla."],
       ],
     },
   },
@@ -228,7 +238,7 @@ export const pageCopy = {
     },
     zh: {
       title: "可打印数独 PDF：简单到困难题目 | SudokuStudio",
-      description: "获取适合离线练习、课堂和家庭使用的可打印数独题目，覆盖简单、中等和困难难度。",
+      description: "免费下载可打印数独 PDF，提供简单、中等、困难和大字版四种题目，每份文件都附带答案页。适合打印后在家、课堂、旅途中或给老人孩子离线练习，A4 和 Letter 纸都能打印。",
       h1: "可打印数独 PDF",
       intro: "可打印数独适合离线练习、课堂活动、旅行途中或减少屏幕使用时练习逻辑思维。",
       sections: [
@@ -247,7 +257,10 @@ export const pageCopy = {
         ["Sudoku fácil imprimible", "Ideal para principiantes y niños que están aprendiendo las reglas."],
         ["Sudoku medio imprimible", "Bueno para práctica regular y mejorar la velocidad."],
         ["Sudoku difícil imprimible", "Pensado para jugadores con experiencia que quieren más reto."],
-        ["Respuestas", "Las hojas de respuestas están planificadas para revisar el progreso después de resolver."],
+        ["Respuestas incluidas", "Cada PDF incluye las soluciones en páginas separadas al final, para que puedas imprimir solo los puzzles o revisar tus respuestas después de resolver."],
+        ["Cuántos puzzles trae cada PDF", "Los archivos fácil, medio y difícil traen cuatro sudokus cada uno, un puzzle por página. La versión de letra grande trae dos sudokus con cuadrículas más amplias."],
+        ["Cómo imprimir", "Los PDF están en tamaño carta (US Letter). Si usas papel A4, elige “Ajustar a la página” en el cuadro de impresión. Los puzzles se renuevan con frecuencia, así que puedes volver a descargar e imprimir más hojas."],
+        ["Para clase y para casa", "Los sudokus imprimibles son útiles para docentes, familias y personas mayores que prefieren el papel. Empieza por el nivel fácil con niños y usa las soluciones para corregir juntos."],
       ],
     },
   },

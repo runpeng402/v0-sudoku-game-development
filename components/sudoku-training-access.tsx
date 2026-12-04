@@ -38,7 +38,7 @@ export function SudokuTrainingAccess({ entry = "practice" }: { entry?: "practice
     const params = new URLSearchParams(window.location.search)
     setCheckoutReturn(params.get("checkout") ?? "")
     setPaymentId(params.get("payment_id") ?? "")
-    topic.current = params.get("topic") ?? ""
+    topic.current = params.get("topic") ?? window.location.hash.match(/^#topic-([\w-]+)$/)?.[1] ?? ""
     setResumeTopic(topic.current)
     if (!supabase) {
       setSessionReady(true)

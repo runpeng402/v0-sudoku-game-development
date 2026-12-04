@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Brain, Target, Lightbulb, Zap, ArrowRight, BookOpen, Play, Home, Users, Clock } from "lucide-react"
+import { Brain, Target, Lightbulb, Zap, ArrowRight, BookOpen, Play, Home, Users, Clock, CalendarDays } from "lucide-react"
 import { useState } from "react"
 import { StrategyDetailModal } from "./strategy-detail-modal"
 import { I18nProvider } from "@/components/i18n-provider"
@@ -189,10 +189,10 @@ function StrategiesContent() {
               <span className="text-sm">Variants</span>
             </Button>
           </Link>
-          <Link href="/leaderboard">
+          <Link href="/daily-sudoku">
             <Button variant="outline" className="w-full h-16 flex flex-col items-center gap-1">
-              <Users className="w-5 h-5" />
-              <span className="text-sm">Leaderboard</span>
+              <CalendarDays className="w-5 h-5" />
+              <span className="text-sm">Daily Sudoku</span>
             </Button>
           </Link>
         </div>

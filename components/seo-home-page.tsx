@@ -162,7 +162,6 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
                 <li><Link className="text-blue-700 underline" href="/word-sudoku">Play Word Sudoku</Link></li>
                 <li><Link className="text-blue-700 underline" href="/159-sudoku-rule">Practice the 159 Sudoku rule</Link></li>
                 <li><Link className="text-blue-700 underline" href="/sudoku-rules-pdf">Sudoku rules PDF</Link></li>
-                <li><Link className="text-blue-700 underline" href="/sudoku-rules-bangla"><span lang="bn">বাংলায় সুডোকুর নিয়ম</span></Link></li>
                 <li><Link className="text-blue-700 underline" href="/es/sudoku-facil"><span lang="es">Sudoku fácil gratis</span></Link></li>
               </ul>
             )}

@@ -4,15 +4,17 @@ import { localeNames, locales, localizedPath, type SeoLocale } from "@/lib/seo-l
 interface SeoLanguageLinksProps {
   locale: SeoLocale
   path?: string
+  /** Locales whose version of this page is not indexable; they link to that locale's home page instead. */
+  homeOnly?: SeoLocale[]
 }
 
-export function SeoLanguageLinks({ locale, path = "/" }: SeoLanguageLinksProps) {
+export function SeoLanguageLinks({ locale, path = "/", homeOnly = [] }: SeoLanguageLinksProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm" aria-label="Language versions">
       {locales.map((item) => (
         <Link
           key={item}
-          href={localizedPath(item, path)}
+          href={localizedPath(item, homeOnly.includes(item) ? "/" : path)}
           hrefLang={item}
           className={
             item === locale

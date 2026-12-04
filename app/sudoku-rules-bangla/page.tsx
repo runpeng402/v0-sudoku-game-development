@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "সুডোকুর নিয়ম ও অনুশীলন | Sudoku Rules in Bangla",
   description: "বাংলায় সুডোকুর সারি, কলাম ও ৩×৩ ঘরের নিয়ম শিখুন। ছোট অনুশীলনে উত্তর দিয়ে নিয়মগুলো যাচাই করুন।",
   alternates: { canonical: "/sudoku-rules-bangla" },
+  robots: { index: false, follow: true },
 }
 
 export default function SudokuRulesBanglaPage() {

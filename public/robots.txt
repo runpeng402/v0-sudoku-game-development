@@ -10,6 +10,5 @@ Disallow: /login
 Disallow: /user-center
 Disallow: /private/
 Disallow: /search
-Disallow: /*?*
 
 Sitemap: https://www.sudokustudio.app/sitemap.xml
