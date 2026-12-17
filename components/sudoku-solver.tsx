@@ -122,28 +122,53 @@ type Status =
   | { kind: "idle" | "solved" | "multiple" | "unsolvable" | "conflict" | "tooFew" | "importError" }
   | { kind: "revealed"; row: number; col: number; value: number }
 
-const messages: Record<Exclude<Status["kind"], "revealed">, { text: string; tone: string }> = {
-  idle: { text: "Enter the given numbers, then press Solve. Use the keyboard or the number pad.", tone: "text-slate-600" },
-  solved: { text: "Solved. This puzzle has exactly one solution, shown in green.", tone: "text-emerald-700" },
-  multiple: {
-    text: "This puzzle has more than one solution, so it is not a proper Sudoku. One possible solution is shown in green.",
-    tone: "text-amber-700",
+const messages: Record<Exclude<Status["kind"], "revealed">, { label: string; text: string; tone: string }> = {
+  idle: {
+    label: "READY TO SOLVE",
+    text: "Click any square on the left 9×9 grid (or use the preset buttons below) to enter clues, then press Explain Next Step or Solve All.",
+    tone: "border-slate-200 bg-slate-100 text-slate-700",
   },
-  unsolvable: { text: "No solution exists. Check that every given number was entered in the right square.", tone: "text-red-600" },
-  conflict: { text: "Some numbers repeat in a row, column or box. Fix the squares marked in red first.", tone: "text-red-600" },
-  tooFew: { text: "Enter at least 17 given numbers. No proper Sudoku has fewer clues.", tone: "text-amber-700" },
-  importError: { text: "Paste exactly 81 characters: digits 1-9, and 0 or . for empty squares.", tone: "text-red-600" },
+  solved: {
+    label: "UNIQUE SOLUTION FOUND",
+    text: "Solved. This puzzle has exactly one solution, shown in green on the grid.",
+    tone: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  },
+  multiple: {
+    label: "MULTIPLE SOLUTIONS",
+    text: "This puzzle has more than one solution, so it is not a proper Sudoku. One possible solution is shown in green.",
+    tone: "border-amber-200 bg-amber-50 text-amber-800",
+  },
+  unsolvable: {
+    label: "NO SOLUTION",
+    text: "No solution exists. Check that every given number was entered in the right square.",
+    tone: "border-red-200 bg-red-50 text-red-700",
+  },
+  conflict: {
+    label: "DUPLICATE CLUES",
+    text: "Some numbers repeat in a row, column or box. Fix the squares marked in red on the grid first.",
+    tone: "border-red-200 bg-red-50 text-red-700",
+  },
+  tooFew: {
+    label: "NEED MORE CLUES",
+    text: "Enter at least 17 given numbers on the grid (or click a preset board below). No proper 9×9 Sudoku has fewer than 17 clues.",
+    tone: "border-amber-200 bg-amber-50 text-amber-800",
+  },
+  importError: {
+    label: "INVALID PASTE FORMAT",
+    text: "Paste 81 characters (digits 1-9, and 0 or . for empty squares) in the box below.",
+    tone: "border-red-200 bg-red-50 text-red-700",
+  },
 }
 
 const toRows = (cells: number[]) => Array.from({ length: 9 }, (_, row) => cells.slice(row * 9, row * 9 + 9).map((value) => value || null))
 
 export function SudokuSolver() {
-  const [givens, setGivens] = useState<number[]>(empty)
+  const [givens, setGivens] = useState<number[]>(() => [...examplePuzzle].map(Number))
   const [solution, setSolution] = useState<number[] | null>(null)
   const [revealed, setRevealed] = useState<number[]>(empty)
-  const [selected, setSelected] = useState<number | null>(0)
+  const [selected, setSelected] = useState<number | null>(2)
   const [status, setStatus] = useState<Status>({ kind: "idle" })
-  const [importText, setImportText] = useState("")
+  const [importText, setImportText] = useState(examplePuzzle)
   const [showCandidates, setShowCandidates] = useState(false)
   const [stepExplanation, setStepExplanation] = useState<LogicalStepExplanation | null>(null)
 
@@ -259,12 +284,24 @@ export function SudokuSolver() {
 
   const message =
     status.kind === "revealed"
-      ? { text: `Row ${status.row}, column ${status.col} is ${status.value}.`, tone: "text-emerald-700" }
+      ? {
+          label: "SQUARE REVEALED",
+          text: `Row ${status.row}, column ${status.col} is ${status.value}.`,
+          tone: "border-emerald-200 bg-emerald-50 text-emerald-800",
+        }
       : messages[status.kind]
+
+  const clueCount = givens.filter(Boolean).length
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,460px)_1fr] lg:items-start">
       <div className="space-y-4">
+        <div className="mx-auto flex max-w-[460px] items-center justify-between text-xs font-medium text-slate-600">
+          <span>
+            Selected: <strong className="text-slate-900">{selected !== null ? coordLabel(selected) : "None"}</strong> (click any square &amp; type 1–9)
+          </span>
+          <span>{clueCount} clues entered</span>
+        </div>
         <SudokuBoardGrid
           label="Sudoku solver grid"
           values={display}
@@ -295,15 +332,18 @@ export function SudokuSolver() {
             Erase
           </Button>
           <Button variant="outline" onClick={clearAll}>
-            Clear
+            Clear Empty
           </Button>
         </div>
       </div>
 
-      <div className="space-y-6">
-        <p role="status" aria-live="polite" className={`rounded-lg border bg-white p-4 text-sm leading-6 ${message.tone}`}>
-          {message.text}
-        </p>
+      <div className="space-y-5">
+        <div role="status" aria-live="polite" className={`rounded-lg border px-4 py-3 text-sm leading-6 ${message.tone}`}>
+          <span className="mr-2 inline-block rounded bg-white/80 px-1.5 py-0.5 text-[11px] font-bold tracking-wide">
+            {message.label}
+          </span>
+          <span>{message.text}</span>
+        </div>
 
         {stepExplanation && (
           <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-4 text-sm leading-6 text-slate-800">
