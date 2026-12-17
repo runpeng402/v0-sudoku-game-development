@@ -32,26 +32,6 @@ const nextConfig = {
         destination: "/variants",
         permanent: true,
       },
-      {
-        source: "/articles/sudoku-history",
-        destination: "/articles",
-        permanent: true,
-      },
-      {
-        source: "/articles/mental-benefits",
-        destination: "/articles",
-        permanent: true,
-      },
-      {
-        source: "/articles/speed-solving",
-        destination: "/articles",
-        permanent: true,
-      },
-      {
-        source: "/articles/puzzle-creation",
-        destination: "/articles",
-        permanent: true,
-      },
     ]
   },
   images: {

@@ -54,12 +54,17 @@ for (const match of articleSource.matchAll(/slug: "([^"]+)"[\s\S]*?dateModified:
   pages.push({ path: `/articles/${match[1]}`, locales: ["en"], lastmod: match[2], priority: "0.6" })
 }
 
+const retiredSource = fs.readFileSync(path.join(root, "lib/retired-urls.ts"), "utf8")
+const retiredPaths = new Set([...retiredSource.matchAll(/path:\s*"([^"]+)"/g)].map((m) => m[1]))
+
 function localeFile(locale, file) {
   return locale === "en" || !file.startsWith("app/") ? file : file.replace(/^app\//, `app/${locale}/`)
 }
 
 const entries = pages.flatMap((page) =>
-  page.locales.map((locale) => {
+  page.locales
+    .filter((locale) => !retiredPaths.has(localized(locale, page.path)))
+    .map((locale) => {
     const files = page.files
       ? page.files.map((file) => localeFile(locale, file)).filter((file) => fs.existsSync(path.join(root, file)))
       : []
