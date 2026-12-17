@@ -50,7 +50,10 @@ export function DailySudokuGame({ puzzles }: { puzzles: DailyPuzzle[] }) {
     Object.fromEntries(puzzles.map((item) => [item.difficulty, freshProgress(item)])),
   )
   const [loaded, setLoaded] = useState(false)
-  const [selected, setSelected] = useState<number | null>(null)
+  const [selected, setSelected] = useState<number | null>(() => {
+    const firstEmpty = digitsOf(puzzle.puzzle).findIndex((v) => v === 0)
+    return firstEmpty >= 0 ? firstEmpty : 0
+  })
   const [notesMode, setNotesMode] = useState(false)
   const [checked, setChecked] = useState<Set<number>>(new Set())
   const [shareState, setShareState] = useState<"idle" | "copied" | "failed">("idle")
@@ -131,7 +134,8 @@ export function DailySudokuGame({ puzzles }: { puzzles: DailyPuzzle[] }) {
 
   const restart = () => {
     setChecked(new Set())
-    setSelected(null)
+    const nextFirstEmpty = digitsOf(puzzle.puzzle).findIndex((v) => v === 0)
+    setSelected(nextFirstEmpty >= 0 ? nextFirstEmpty : 0)
     setProgress((all) => ({ ...all, [difficulty]: freshProgress(puzzle) }))
   }
 
@@ -164,7 +168,8 @@ export function DailySudokuGame({ puzzles }: { puzzles: DailyPuzzle[] }) {
                 aria-selected={item.difficulty === difficulty}
                 onClick={() => {
                   setDifficulty(item.difficulty)
-                  setSelected(null)
+                  const nextFirstEmpty = digitsOf(item.puzzle).findIndex((v) => v === 0)
+                  setSelected(nextFirstEmpty >= 0 ? nextFirstEmpty : 0)
                   setChecked(new Set())
                   setShareState("idle")
                 }}

@@ -62,8 +62,14 @@ const TECHNIQUE_ORDER: Array<{
   { key: "wing", name: "XY-Wing", slug: "xy-wing", actionKind: "eliminate" },
 ]
 
-function explainNextLogicalMove(board: number[]): { marks: number[][]; step: LogicalStepExplanation | null } {
-  const marks = reasoningCandidates(board)
+function explainNextLogicalMove(
+  board: number[],
+  removedMask: Array<Set<number>>,
+): { marks: number[][]; step: LogicalStepExplanation | null } {
+  const rawMarks = reasoningCandidates(board)
+  const marks = rawMarks.map((cellMarks, idx) =>
+    removedMask[idx]?.size ? cellMarks.filter((d) => !removedMask[idx].has(d)) : cellMarks,
+  )
   for (const tech of TECHNIQUE_ORDER) {
     const deductions = findCourseDeductions(marks, tech.key)
     if (!deductions.length) continue
@@ -121,8 +127,9 @@ function explainNextLogicalMove(board: number[]): { marks: number[][]; step: Log
 type Status =
   | { kind: "idle" | "solved" | "multiple" | "unsolvable" | "conflict" | "tooFew" | "importError" }
   | { kind: "revealed"; row: number; col: number; value: number }
+  | { kind: "eliminated"; row: number; col: number; value: number; technique: string }
 
-const messages: Record<Exclude<Status["kind"], "revealed">, { label: string; text: string; tone: string }> = {
+const messages: Record<Exclude<Status["kind"], "revealed" | "eliminated">, { label: string; text: string; tone: string }> = {
   idle: {
     label: "READY TO SOLVE",
     text: "Click any square on the left 9×9 grid (or use the preset buttons below) to enter clues, then press Explain Next Step or Solve All.",
@@ -161,11 +168,13 @@ const messages: Record<Exclude<Status["kind"], "revealed">, { label: string; tex
 }
 
 const toRows = (cells: number[]) => Array.from({ length: 9 }, (_, row) => cells.slice(row * 9, row * 9 + 9).map((value) => value || null))
+const emptyRemovedMask = () => Array.from({ length: 81 }, () => new Set<number>())
 
 export function SudokuSolver() {
   const [givens, setGivens] = useState<number[]>(() => [...examplePuzzle].map(Number))
   const [solution, setSolution] = useState<number[] | null>(null)
   const [revealed, setRevealed] = useState<number[]>(empty)
+  const [removedCandidates, setRemovedCandidates] = useState<Array<Set<number>>>(emptyRemovedMask)
   const [selected, setSelected] = useState<number | null>(2)
   const [status, setStatus] = useState<Status>({ kind: "idle" })
   const [importText, setImportText] = useState(examplePuzzle)
@@ -177,15 +186,19 @@ export function SudokuSolver() {
     () => solution ?? givens.map((value, index) => value || revealed[index]),
     [givens, revealed, solution],
   )
-  const candidateNotes = useMemo(
-    () => (showCandidates && !solution ? reasoningCandidates(activeBoard) : undefined),
-    [activeBoard, showCandidates, solution],
-  )
+  const candidateNotes = useMemo(() => {
+    if (!showCandidates || solution) return undefined
+    const raw = reasoningCandidates(activeBoard)
+    return raw.map((cellMarks, idx) =>
+      removedCandidates[idx]?.size ? cellMarks.filter((d) => !removedCandidates[idx].has(d)) : cellMarks,
+    )
+  }, [activeBoard, removedCandidates, showCandidates, solution])
   const display = activeBoard
 
   const resetResult = () => {
     setSolution(null)
     setRevealed(empty())
+    setRemovedCandidates(emptyRemovedMask())
     setStepExplanation(null)
     setStatus({ kind: "idle" })
   }
@@ -238,7 +251,7 @@ export function SudokuSolver() {
       setStatus({ kind: result.kind })
       return
     }
-    const { step } = explainNextLogicalMove(activeBoard)
+    const { step } = explainNextLogicalMove(activeBoard, removedCandidates)
     if (step) {
       setStepExplanation(step)
       setSelected(step.target)
@@ -252,6 +265,21 @@ export function SudokuSolver() {
         })
       } else {
         setShowCandidates(true)
+        setRemovedCandidates((current) =>
+          current.map((set, index) => {
+            if (index !== step.target) return set
+            const next = new Set(set)
+            next.add(step.digit)
+            return next
+          }),
+        )
+        setStatus({
+          kind: "eliminated",
+          row: Math.floor(step.target / 9) + 1,
+          col: (step.target % 9) + 1,
+          value: step.digit,
+          technique: step.techniqueName,
+        })
       }
       return
     }
@@ -265,9 +293,16 @@ export function SudokuSolver() {
       return
     }
     setGivens([...compact].map((char) => (char === "." ? 0 : Number(char))))
-    setSolution(null)
-    setRevealed(empty())
-    setStatus({ kind: "idle" })
+    resetResult()
+  }
+
+  const handleImportTextChange = (raw: string) => {
+    setImportText(raw)
+    const compact = raw.replace(/\s/g, "")
+    if (/^[0-9.]{81}$/.test(compact)) {
+      setGivens([...compact].map((char) => (char === "." ? 0 : Number(char))))
+      resetResult()
+    }
   }
 
   const loadExample = () => {
@@ -286,10 +321,16 @@ export function SudokuSolver() {
     status.kind === "revealed"
       ? {
           label: "SQUARE REVEALED",
-          text: `Row ${status.row}, column ${status.col} is ${status.value}.`,
+          text: `Row ${status.row}, column ${status.col} is ${status.value}. Press Explain Next Step again for the next move.`,
           tone: "border-emerald-200 bg-emerald-50 text-emerald-800",
         }
-      : messages[status.kind]
+      : status.kind === "eliminated"
+        ? {
+            label: "CANDIDATE ELIMINATED",
+            text: `Removed candidate ${status.value} from row ${status.row}, column ${status.col} via ${status.technique}. Press Explain Next Step again to continue.`,
+            tone: "border-blue-200 bg-blue-50 text-blue-900",
+          }
+        : messages[status.kind]
 
   const clueCount = givens.filter(Boolean).length
 
@@ -376,7 +417,7 @@ export function SudokuSolver() {
           <textarea
             id="sudoku-import"
             value={importText}
-            onChange={(event) => setImportText(event.target.value)}
+            onChange={(event) => handleImportTextChange(event.target.value)}
             rows={3}
             spellCheck={false}
             className="mt-3 w-full rounded border border-slate-300 p-2 font-mono text-sm"

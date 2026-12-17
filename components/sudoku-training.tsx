@@ -33,6 +33,22 @@ export function SudokuTraining({ lessons, resumeTopic, onTopicChange }: {
     trackTraining("sudoku_training_start")
   }
 
+  function handleBoardSelect(clickedIndex: number) {
+    if (!exercise || solved) return
+    start()
+    const targetRow = Math.floor(exercise.target / 9) + 1
+    const targetCol = (exercise.target % 9) + 1
+    if (clickedIndex === exercise.target) {
+      setFeedback(
+        `Target square R${targetRow}C${targetCol} (?) is already selected! Click one of the number buttons (1–9) below the board to answer.`,
+      )
+    } else {
+      setFeedback(
+        `This drill focuses on the blue marked square at Row ${targetRow}, Column ${targetCol} (?). Click a number button below the board for that square.`,
+      )
+    }
+  }
+
   function choose(digit: number) {
     if (!exercise || solved) return
     start()
@@ -106,6 +122,7 @@ export function SudokuTraining({ lessons, resumeTopic, onTopicChange }: {
               highlighted={hint || eliminated || solved ? exercise.highlight : []}
               originalCells={originalCells}
               candidates={candidates}
+              onSelect={solved ? undefined : handleBoardSelect}
             />
             <div role="group" aria-label="Choose a number" className="mt-3 grid grid-cols-5 gap-1.5">
               {choices.map((digit) => (

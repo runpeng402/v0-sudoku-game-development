@@ -51,6 +51,21 @@ export function SudokuBeginnerLesson() {
     trackLesson("sudoku_lesson_start")
   }
 
+  function handleBoardSelect(clickedIndex: number) {
+    if (!step) return
+    start()
+    const targetIndex = step.row * 9 + step.col
+    if (clickedIndex === targetIndex) {
+      setFeedback(
+        `Row ${step.row + 1}, column ${step.col + 1} (?) is already selected! Click a number button (1–9) below the board to fill it.`,
+      )
+    } else {
+      setFeedback(
+        `For this guided step, focus on the blue square with "?" at row ${step.row + 1}, column ${step.col + 1}, then click a number button below.`,
+      )
+    }
+  }
+
   function chooseDigit(digit: number) {
     if (!step) return
     start()
@@ -100,6 +115,7 @@ export function SudokuBeginnerLesson() {
                 (Math.floor(row / 3) === Math.floor(step.row / 3) && Math.floor(col / 3) === Math.floor(step.col / 3))
               return related ? [index] : []
             }) : []}
+            onSelect={step ? handleBoardSelect : undefined}
           />
           <div role="group" aria-label="Choose a number" className="mt-3 grid grid-cols-5 gap-1.5">
             {Array.from({ length: 9 }, (_, index) => index + 1).map((digit) => (

@@ -170,11 +170,21 @@ function SudokuGameContent() {
     setShowCelebration(false)
     setDifficulty(nextDifficulty)
 
+    let firstEmpty: [number, number] | null = null
+    for (let r = 0; r < 9 && !firstEmpty; r++) {
+      for (let c = 0; c < 9; c++) {
+        if (puzzle[r][c] === null) {
+          firstEmpty = [r, c]
+          break
+        }
+      }
+    }
+
     setGameState({
       puzzle,
       solution,
       userGrid: puzzle.map((row) => [...row]),
-      selectedCell: null,
+      selectedCell: firstEmpty,
       isComplete: false,
       errors: Array(9)
         .fill(null)
@@ -248,9 +258,10 @@ function SudokuGameContent() {
   function handleBoardKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || gameState.isComplete) return
     const cell = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-cell]")
-    if (!cell?.dataset.cell) return
+    const coords = cell?.dataset.cell ? cell.dataset.cell.split("-").map(Number) : gameState.selectedCell
+    if (!coords) return
+    const [row, col] = coords
 
-    const [row, col] = cell.dataset.cell.split("-").map(Number)
     if (/^[1-9]$/.test(event.key)) {
       event.preventDefault()
       handleCellInput(row, col, Number(event.key))
@@ -268,10 +279,37 @@ function SudokuGameContent() {
     const offset = offsets[event.key]
     if (!offset) return
     event.preventDefault()
-    event.currentTarget.querySelector<HTMLButtonElement>(
-      `[data-cell="${row + offset[0]}-${col + offset[1]}"]`,
-    )?.focus()
+    const nextRow = row + offset[0]
+    const nextCol = col + offset[1]
+    if (nextRow >= 0 && nextRow < 9 && nextCol >= 0 && nextCol < 9) {
+      handleCellClick(nextRow, nextCol)
+      event.currentTarget.querySelector<HTMLButtonElement>(
+        `[data-cell="${nextRow}-${nextCol}"]`,
+      )?.focus()
+    }
   }
+
+  const docKeyHandler = useRef<(event: globalThis.KeyboardEvent) => void>(() => {})
+  docKeyHandler.current = (event: globalThis.KeyboardEvent) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || gameState.isComplete) return
+    const target = event.target as HTMLElement | null
+    if (target?.closest("input, textarea, select, [contenteditable=true], button[data-cell]")) return
+    if (!gameState.selectedCell) return
+    const [row, col] = gameState.selectedCell
+    if (/^[1-9]$/.test(event.key)) {
+      event.preventDefault()
+      handleCellInput(row, col, Number(event.key))
+    } else if (["Backspace", "Delete", "0"].includes(event.key)) {
+      event.preventDefault()
+      handleCellInput(row, col, null)
+    }
+  }
+
+  useEffect(() => {
+    const listener = (event: globalThis.KeyboardEvent) => docKeyHandler.current(event)
+    document.addEventListener("keydown", listener)
+    return () => document.removeEventListener("keydown", listener)
+  }, [])
 
   // Reset puzzle
   const resetPuzzle = () => {
@@ -279,15 +317,26 @@ function SudokuGameContent() {
     setShowCelebration(false)
     setHintRevision((revision) => revision + 1)
     if (currentUser && roundId.current) authService.startGameSession(roundId.current, difficulty)
-    setGameState((prev) => ({
-      ...prev,
-      userGrid: prev.puzzle.map((row) => [...row]),
-      selectedCell: null,
-      isComplete: false,
-      errors: Array(9)
-        .fill(null)
-        .map(() => Array(9).fill(false)),
-    }))
+    setGameState((prev) => {
+      let firstEmpty: [number, number] | null = null
+      for (let r = 0; r < 9 && !firstEmpty; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (prev.puzzle[r][c] === null) {
+            firstEmpty = [r, c]
+            break
+          }
+        }
+      }
+      return {
+        ...prev,
+        userGrid: prev.puzzle.map((row) => [...row]),
+        selectedCell: firstEmpty,
+        isComplete: false,
+        errors: Array(9)
+          .fill(null)
+          .map(() => Array(9).fill(false)),
+      }
+    })
     setTimer(0)
     setIsTimerRunning(true)
     setHintsUsed(0)
@@ -502,8 +551,8 @@ function SudokuGameContent() {
               )}
             </div>
 
-            {/* Number input buttons for mobile */}
-            <div className="grid grid-cols-5 gap-2 mt-6 sm:hidden">
+            {/* Number input buttons for all devices */}
+            <div className="mx-auto mt-3 grid max-w-[432px] grid-cols-10 gap-1.5">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <Button
                   key={num}
@@ -516,7 +565,7 @@ function SudokuGameContent() {
                     }
                   }}
                   disabled={!gameState.selectedCell || gameState.isComplete}
-                  className="min-w-0 flex-1"
+                  className="h-9 min-w-0 px-0 text-base font-semibold"
                 >
                   {num}
                 </Button>
@@ -531,7 +580,7 @@ function SudokuGameContent() {
                   }
                 }}
                 disabled={!gameState.selectedCell || gameState.isComplete}
-                className="col-span-1 min-w-0 flex-1"
+                className="h-9 min-w-0 px-1 text-xs font-medium"
               >
                 {t("game.clear")}
               </Button>

@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 export type TeachingTone = "area" | "blocked" | "blocker" | "target" | "wrong"
 
 const toneClass: Record<TeachingTone, string> = {
@@ -19,6 +21,14 @@ interface TeachingBoardProps {
 export function TeachingBoard({ cells, marks, caption }: TeachingBoardProps) {
   return (
     <figure className="w-full max-w-[340px]">
+      <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-slate-500">
+        <span className="rounded bg-slate-100 px-1.5 py-0.5 uppercase tracking-wide text-slate-600">
+          Rule diagram (example)
+        </span>
+        <Link href="/play" className="font-semibold text-blue-700 underline hover:text-blue-900">
+          Play interactive board →
+        </Link>
+      </div>
       <div className="grid grid-cols-9 border-2 border-slate-900 bg-white" role="img" aria-label={caption}>
         {cells.map((value, index) => {
           const row = Math.floor(index / 9)

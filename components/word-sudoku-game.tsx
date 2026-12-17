@@ -71,11 +71,33 @@ export function WordSudokuGame() {
                   return (
                     <td key={column} className={`border border-slate-300 p-0 ${background} ${column % 3 === 2 ? "border-r-2 border-r-slate-800" : ""} ${row % 3 === 2 ? "border-b-2 border-b-slate-800" : ""}`}>
                       {given ? <span className="grid aspect-square place-items-center font-bold">{value}</span> : (
-                        <input type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} inputMode="none"
-                          aria-label={`Row ${row + 1}, column ${column + 1}`} aria-invalid={wrong || undefined}
-                          className="aspect-square w-full min-w-0 rounded-none bg-transparent p-0 text-center text-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700"
-                          value={value} readOnly={solved} onFocus={(event) => { setActive(index); event.target.select() }}
-                          onChange={(event) => write(index, event.target.value.slice(-1))} />
+                        <input
+                          type="text"
+                          autoComplete="off"
+                          autoCapitalize="characters"
+                          spellCheck={false}
+                          inputMode="none"
+                          aria-label={`Row ${row + 1}, column ${column + 1}`}
+                          aria-invalid={wrong || undefined}
+                          className="aspect-square w-full min-w-0 cursor-pointer rounded-none bg-transparent p-0 text-center text-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700"
+                          value={value}
+                          readOnly={solved}
+                          onFocus={(event) => {
+                            setActive(index)
+                            event.target.select()
+                          }}
+                          onKeyDown={(event) => {
+                            if (solved) return
+                            if (event.key === "Backspace" || event.key === "Delete") {
+                              event.preventDefault()
+                              write(index, "")
+                            } else if (/^[a-zA-Z]$/.test(event.key)) {
+                              event.preventDefault()
+                              write(index, event.key)
+                            }
+                          }}
+                          onChange={(event) => write(index, event.target.value.slice(-1))}
+                        />
                       )}
                     </td>
                   )
