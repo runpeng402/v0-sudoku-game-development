@@ -57,58 +57,43 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
     <div className="min-h-screen bg-white" lang={htmlLangByLocale[locale]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <main>
-        <section className="bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-16 md:py-20">
-          <div className="mx-auto max-w-5xl text-center">
-            <div>
-              <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-6xl">{copy.h1}</h1>
-              <p className="mx-auto mt-6 max-w-3xl text-xl leading-8 text-gray-700">{copy.subtitle}</p>
-              <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-gray-600">{copy.intro}</p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <Button asChild size="lg">
-                  <Link href={playHref}>
-                    <Play className="mr-2 h-5 w-5" />
-                    {copy.play}
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href={localizedPath(locale, pageCopy.howToPlay.path)}>
-                    <BookOpen className="mr-2 h-5 w-5" />
-                    {copy.learn}
-                  </Link>
-                </Button>
+        <section className="bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-6 md:py-8">
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">{copy.h1}</h1>
+                <p className="mt-1 text-sm text-gray-600">{copy.subtitle}</p>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+                <Link
+                  href="/sudoku-solver"
+                  className="inline-flex items-center rounded-md bg-blue-600 px-3 py-1.5 font-medium text-white shadow-sm hover:bg-blue-700"
+                >
+                  <Wand2 className="mr-1.5 h-4 w-4" />
+                  {locale === "zh" ? "单步逻辑解题器" : locale === "es" ? "Solucionador paso a paso" : "Step-by-Step Solver"}
+                </Link>
+                <Link
+                  href="/sudoku-practice"
+                  className="inline-flex items-center rounded-md border border-blue-200 bg-white px-3 py-1.5 font-medium text-blue-700 hover:bg-blue-50"
+                >
+                  <Brain className="mr-1.5 h-4 w-4" />
+                  {locale === "zh" ? "技巧闯关训练" : locale === "es" ? "Práctica de técnicas" : "90-Board Logic Drills"}
+                </Link>
+                <Link
+                  href={localizedPath(locale, pageCopy.printable.path)}
+                  className="inline-flex items-center rounded-md border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <Printer className="mr-1.5 h-4 w-4" />
+                  {copy.printable}
+                </Link>
               </div>
             </div>
 
-            <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-6 md:grid-cols-4">
-              {stats.map(([value, label]) => (
-                <div key={label} className="text-center">
-                  <div className="text-2xl font-bold text-gray-950">{value}</div>
-                  <div className="mt-1 text-sm text-gray-600">{label}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mx-auto mt-10 w-full max-w-5xl rounded-xl border bg-white p-4 text-left shadow-sm sm:p-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-                <div>
-                  <p className="text-sm font-semibold text-gray-950">
-                    {locale === "zh" ? "立即在线畅玩 9×9 数独（无需跳转）" : locale === "es" ? "Juega Sudoku 9×9 aquí mismo" : "Play Instant 9×9 Sudoku (Easy, Medium & Hard)"}
-                  </p>
-                  <p className="text-xs text-gray-500">
-                    {locale === "zh" ? "点击任意空格即可填数、记候选笔记或获取提示" : locale === "es" ? "Haz clic en cualquier casilla para escribir números o notas" : "Click any empty square to type 1–9, toggle pencil notes, or reveal a hint"}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 text-xs">
-                  <Link href="/sudoku-solver" className="rounded bg-blue-50 px-2.5 py-1 font-medium text-blue-700 hover:bg-blue-100">
-                    {locale === "zh" ? "卡关？单步推理解析器 →" : locale === "es" ? "Solucionador paso a paso →" : "Stuck? Step-by-Step Solver →"}
-                  </Link>
-                  <Link href={playHref} className="rounded bg-slate-100 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-200">
-                    {locale === "zh" ? "无限题库模式 →" : locale === "es" ? "Modo ilimitado →" : "Unlimited Mode →"}
-                  </Link>
-                </div>
-              </div>
+            <div className="mt-4 w-full rounded-xl border bg-white p-4 text-left shadow-sm sm:p-6">
               <DailySudokuGame puzzles={homePuzzles} />
             </div>
+
+            <p className="mt-4 text-center text-sm leading-6 text-gray-600">{copy.intro}</p>
           </div>
         </section>
 

@@ -1,7 +1,8 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { Check, Eraser, Lightbulb, Pencil, Printer, RotateCcw, Share2 } from "lucide-react"
+import Link from "next/link"
+import { Brain, Check, Eraser, FileText, Lightbulb, Pencil, Printer, RotateCcw, Share2, Wand2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { NumberPad, SudokuBoardGrid, findConflicts } from "@/components/sudoku-board-grid"
 import type { DailyPuzzle } from "@/lib/daily-sudoku"
@@ -252,11 +253,68 @@ export function DailySudokuGame({ puzzles }: { puzzles: DailyPuzzle[] }) {
             The grid is full but something is wrong. Press Check to find the mistakes.
           </p>
         ) : (
-          <p className="rounded-lg border bg-white p-4 text-sm leading-6 text-slate-600">
-            Select a square, then type a number or tap the pad. Turn on Notes to pencil in candidates. Your progress is
-            saved in this browser.
+          <p className="rounded-lg border bg-slate-50 p-3.5 text-sm leading-6 text-slate-700">
+            <strong>Quick controls:</strong> Click any empty square and type <strong>1–9</strong> (or tap the number pad below). Toggle <strong>Notes</strong> to pencil in candidates, or press <strong>Hint</strong> to reveal a cell.
           </p>
         )}
+
+        <div className="rounded-lg border bg-white p-4 shadow-sm">
+          <h3 className="text-sm font-semibold text-slate-900">Interactive Sudoku Tools &amp; Training</h3>
+          <div className="mt-3 grid gap-2.5 text-sm">
+            <Link
+              href="/sudoku-solver"
+              className="flex items-start gap-2.5 rounded-md border border-blue-100 bg-blue-50/60 p-2.5 transition hover:border-blue-300 hover:bg-blue-50"
+            >
+              <Wand2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
+              <div>
+                <span className="font-semibold text-blue-950">Step-by-Step Solver &amp; Next Move Explainer</span>
+                <span className="mt-0.5 block text-xs text-slate-600">
+                  Stuck on an NYT or newspaper puzzle? See the exact logical deduction without spoiling the whole grid.
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              href="/sudoku-practice"
+              className="flex items-start gap-2.5 rounded-md border border-slate-200 p-2.5 transition hover:border-blue-300 hover:bg-slate-50"
+            >
+              <Brain className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
+              <div>
+                <span className="font-semibold text-slate-900">90-Board Logic Technique Training Pack</span>
+                <span className="mt-0.5 block text-xs text-slate-600">
+                  Interactive drills for Hidden Singles, Naked Pairs, Locked Candidates, X-Wing &amp; XY-Wing (9 free sample boards).
+                </span>
+              </div>
+            </Link>
+
+            <div className="rounded-md border border-slate-200 p-2.5">
+              <div className="flex items-center gap-2 font-semibold text-slate-900">
+                <FileText className="h-4 w-4 text-blue-700" />
+                <span>Instant Printable PDF Packs (with Answers)</span>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                <Link href="/printable-sudoku/4-per-page" className="rounded bg-slate-100 px-2 py-1 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                  4 Per Page PDF
+                </Link>
+                <Link href="/printable-sudoku/large-print" className="rounded bg-slate-100 px-2 py-1 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                  Large Print (Seniors)
+                </Link>
+                <Link href="/printable-sudoku/for-kids-4x4" className="rounded bg-slate-100 px-2 py-1 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                  4×4 Kids PDF
+                </Link>
+                <Link href="/printable-sudoku/6x6-for-kids" className="rounded bg-slate-100 px-2 py-1 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                  6×6 Kids PDF
+                </Link>
+                <Link href="/word-sudoku" className="rounded bg-slate-100 px-2 py-1 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                  Word Sudoku
+                </Link>
+                <Link href="/159-sudoku-rule" className="rounded bg-slate-100 px-2 py-1 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                  159 Rule Quiz
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
