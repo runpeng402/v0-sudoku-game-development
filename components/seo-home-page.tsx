@@ -57,43 +57,43 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
     <div className="min-h-screen bg-white" lang={htmlLangByLocale[locale]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <main>
-        <section className="bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-6 md:py-8">
+        <section className="bg-gradient-to-br from-blue-50 via-white to-indigo-50 px-4 py-4 md:py-5">
           <div className="mx-auto max-w-5xl">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">{copy.h1}</h1>
-                <p className="mt-1 text-sm text-gray-600">{copy.subtitle}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-baseline gap-3">
+                <h1 className="text-xl font-bold tracking-tight text-gray-950 sm:text-2xl">{copy.h1}</h1>
+                <p className="text-xs text-gray-600 sm:text-sm">{copy.subtitle}</p>
               </div>
-              <div className="flex flex-wrap gap-2 text-xs sm:text-sm">
+              <div className="flex flex-wrap gap-1.5 text-xs">
                 <Link
                   href="/sudoku-solver"
-                  className="inline-flex items-center rounded-md bg-blue-600 px-3 py-1.5 font-medium text-white shadow-sm hover:bg-blue-700"
+                  className="inline-flex items-center rounded bg-blue-600 px-2.5 py-1 font-medium text-white shadow-sm hover:bg-blue-700"
                 >
-                  <Wand2 className="mr-1.5 h-4 w-4" />
+                  <Wand2 className="mr-1 h-3.5 w-3.5" />
                   {locale === "zh" ? "单步逻辑解题器" : locale === "es" ? "Solucionador paso a paso" : "Step-by-Step Solver"}
                 </Link>
                 <Link
                   href="/sudoku-practice"
-                  className="inline-flex items-center rounded-md border border-blue-200 bg-white px-3 py-1.5 font-medium text-blue-700 hover:bg-blue-50"
+                  className="inline-flex items-center rounded border border-blue-200 bg-white px-2.5 py-1 font-medium text-blue-700 hover:bg-blue-50"
                 >
-                  <Brain className="mr-1.5 h-4 w-4" />
+                  <Brain className="mr-1 h-3.5 w-3.5" />
                   {locale === "zh" ? "技巧闯关训练" : locale === "es" ? "Práctica de técnicas" : "90-Board Logic Drills"}
                 </Link>
                 <Link
                   href={localizedPath(locale, pageCopy.printable.path)}
-                  className="inline-flex items-center rounded-md border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center rounded border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
                 >
-                  <Printer className="mr-1.5 h-4 w-4" />
+                  <Printer className="mr-1 h-3.5 w-3.5" />
                   {copy.printable}
                 </Link>
               </div>
             </div>
 
-            <div className="mt-4 w-full rounded-xl border bg-white p-4 text-left shadow-sm sm:p-6">
+            <div className="mt-3 w-full rounded-xl border bg-white p-3.5 text-left shadow-sm sm:p-4">
               <DailySudokuGame puzzles={homePuzzles} />
             </div>
 
-            <p className="mt-4 text-center text-sm leading-6 text-gray-600">{copy.intro}</p>
+            <p className="mt-3 text-center text-xs leading-5 text-gray-600 sm:text-sm">{copy.intro}</p>
           </div>
         </section>
 

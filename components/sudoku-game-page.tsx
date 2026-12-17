@@ -342,7 +342,7 @@ function SudokuGameContent() {
               <CardTitle className="text-xl font-bold text-gray-800 flex items-center gap-2">
                 <h1>{t("game.heading")}</h1>
                 {"decoration" in themeStyles && themeStyles.decoration && (
-                  <span className="text-lg">{themeStyles.decoration.split("").join(" ")}</span>
+                  <span className="text-lg">{Array.from(themeStyles.decoration).join(" ")}</span>
                 )}
               </CardTitle>
 
