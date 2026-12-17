@@ -336,118 +336,91 @@ function SudokuGameContent() {
       dir={isRTL ? "rtl" : "ltr"}
     >
       <div className="max-w-2xl mx-auto">
-        {/* Back to Home Button and User Info */}
-        <div className="mb-4 flex justify-between items-center">
-          <Link href={localizedPath(activeLocale, "/")}>
-            <Button variant="outline" className="flex items-center gap-2">
-              <ArrowLeft className="w-4 h-4" />
-              <Home className="w-4 h-4" />
-              {t("common.home")}
-            </Button>
-          </Link>
-          {currentUser ? (
-            <Button variant="outline" onClick={() => setShowUserProfile(true)} className="flex items-center gap-2">
-              <User className="w-4 h-4" />
-              {currentUser.username}
-            </Button>
-          ) : (
-            <Button
-              variant="outline"
-              onClick={() => {
-                setAuthRequiredFor("account")
-                setShowAuthModal(true)
-              }}
-              className="flex items-center gap-2"
-            >
-              <User className="w-4 h-4" />
-              {t("auth.signIn")}
-            </Button>
-          )}
-        </div>
-
         <Card className={`mb-6 ${themeStyles.card}`}>
-          <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-bold text-gray-800 flex items-center justify-center gap-2">
-              <h1>{t("game.heading")}</h1>
-              {"decoration" in themeStyles && themeStyles.decoration && (
-                <span className="text-2xl">{themeStyles.decoration.split("").join(" ")}</span>
-              )}
-            </CardTitle>
+          <CardHeader className="py-3 text-center">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="text-xl font-bold text-gray-800 flex items-center gap-2">
+                <h1>{t("game.heading")}</h1>
+                {"decoration" in themeStyles && themeStyles.decoration && (
+                  <span className="text-lg">{themeStyles.decoration.split("").join(" ")}</span>
+                )}
+              </CardTitle>
 
-            <div className="flex items-center justify-center gap-4 mt-4">
-              <Badge variant="outline" className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                {formatTime(timer)}
-              </Badge>
-              <Badge variant={gameState.isComplete ? "default" : "secondary"}>
-                {gameState.isComplete ? "Complete!" : difficulty}
-              </Badge>
+              <div className="flex items-center gap-2">
+                <Badge variant="outline" className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" />
+                  {formatTime(timer)}
+                </Badge>
+                <Badge variant={gameState.isComplete ? "default" : "secondary"}>
+                  {gameState.isComplete ? "Complete!" : difficulty}
+                </Badge>
+              </div>
             </div>
           </CardHeader>
 
-          <CardContent>
-            <div className="flex flex-wrap gap-2 justify-center mb-4">
-              <ThemeSelector currentTheme={currentTheme} onThemeChange={setCurrentTheme} />
-              <LanguageSelector />
-            </div>
+          <CardContent className="pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div className="flex flex-wrap gap-1.5">
+                <Button
+                  variant={difficulty === "easy" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => { if (difficulty !== "easy") generateNewPuzzle("easy") }}
+                  className={difficulty === "easy" ? themeStyles.primary : ""}
+                >
+                  {t("game.difficulty.easy")}
+                </Button>
+                <Button
+                  variant={difficulty === "medium" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => {
+                    if (difficulty !== "medium") generateNewPuzzle("medium")
+                  }}
+                  className={difficulty === "medium" ? themeStyles.primary : ""}
+                >
+                  {t("game.difficulty.medium")}
+                </Button>
+                <Button
+                  variant={difficulty === "hard" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => {
+                    if (difficulty !== "hard") generateNewPuzzle("hard")
+                  }}
+                  className={difficulty === "hard" ? themeStyles.primary : ""}
+                >
+                  {t("game.difficulty.hard")}
+                </Button>
+              </div>
 
-            <div className="flex flex-wrap gap-2 justify-center mb-6">
-              <Button
-                variant={difficulty === "easy" ? "default" : "outline"}
-                size="sm"
-                onClick={() => { if (difficulty !== "easy") generateNewPuzzle("easy") }}
-                className={difficulty === "easy" ? themeStyles.primary : ""}
-              >
-                {t("game.difficulty.easy")}
-              </Button>
-              <Button
-                variant={difficulty === "medium" ? "default" : "outline"}
-                size="sm"
-                onClick={() => {
-                  if (difficulty !== "medium") generateNewPuzzle("medium")
-                }}
-                className={difficulty === "medium" ? themeStyles.primary : ""}
-              >
-                {t("game.difficulty.medium")}
-              </Button>
-              <Button
-                variant={difficulty === "hard" ? "default" : "outline"}
-                size="sm"
-                onClick={() => {
-                  if (difficulty !== "hard") generateNewPuzzle("hard")
-                }}
-                className={difficulty === "hard" ? themeStyles.primary : ""}
-              >
-                {t("game.difficulty.hard")}
-              </Button>
-            </div>
-
-            <div className="flex flex-wrap gap-2 justify-center mb-6">
-              <Button onClick={() => generateNewPuzzle()} className={`flex items-center gap-2 ${themeStyles.primary}`}>
-                <Shuffle className="w-4 h-4" />
-                {t("game.newGame")}
-              </Button>
-              <Button onClick={resetPuzzle} variant="outline" className="flex items-center gap-2">
-                <RotateCcw className="w-4 h-4" />
-                {t("game.reset")}
-              </Button>
-              <Button
-                onClick={() => setIsTimerRunning(!isTimerRunning)}
-                variant="outline"
-                className="flex items-center gap-2"
-                disabled={gameState.isComplete}
-              >
-                {isTimerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                {isTimerRunning ? t("game.pause") : t("game.resume")}
-              </Button>
-              <Button
-                onClick={() => setTeachingMode(!teachingMode)}
-                variant={teachingMode ? "default" : "outline"}
-                className="flex items-center gap-2"
-              >
-                <Lightbulb className="w-4 h-4" />
-                {t("hints.teachingMode")}
-              </Button>
+              <div className="flex flex-wrap gap-1.5">
+                <Button size="sm" onClick={() => generateNewPuzzle()} className={`flex items-center gap-1.5 ${themeStyles.primary}`}>
+                  <Shuffle className="w-3.5 h-3.5" />
+                  {t("game.newGame")}
+                </Button>
+                <Button size="sm" onClick={resetPuzzle} variant="outline" className="flex items-center gap-1.5">
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  {t("game.reset")}
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => setIsTimerRunning(!isTimerRunning)}
+                  variant="outline"
+                  className="flex items-center gap-1.5"
+                  disabled={gameState.isComplete}
+                >
+                  {isTimerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  {isTimerRunning ? t("game.pause") : t("game.resume")}
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => setTeachingMode(!teachingMode)}
+                  variant={teachingMode ? "default" : "outline"}
+                  className="flex items-center gap-1.5"
+                >
+                  <Lightbulb className="w-3.5 h-3.5" />
+                  {t("hints.teachingMode")}
+                </Button>
+                <ThemeSelector currentTheme={currentTheme} onThemeChange={setCurrentTheme} />
+              </div>
             </div>
 
             {/* Hint System */}

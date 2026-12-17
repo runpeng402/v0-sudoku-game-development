@@ -106,14 +106,25 @@ export default function SudokuRulesPage() {
     <main className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <section className="border-b bg-slate-50 px-4 py-16">
+      <section className="border-b bg-slate-50 px-4 py-8 sm:py-10">
         <div className="mx-auto max-w-4xl">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-5xl">Sudoku Rules</h1>
-          <p className="mt-6 text-lg leading-8 text-gray-700">
-            Sudoku has only three rules, and they all say the same thing in different directions: no digit may repeat.
-            Here they are with pictures, examples of legal and illegal moves, and answers to the questions beginners
-            ask most.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-2xl">
+              <h1 className="text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">Sudoku Rules (With Visual Board Examples)</h1>
+              <p className="mt-2 text-base leading-7 text-gray-700">
+                Sudoku has only three rules: no digit (1–9) may repeat in any row, column, or 3×3 box. See legal vs.
+                illegal moves on the board below.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="sm">
+                <Link href="/sudoku-rules-pdf">Download Rules PDF</Link>
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/159-sudoku-rule">Try 159 Rule Quiz</Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -69,17 +69,17 @@ const structuredData = [
 export default function SudokuSolverPage() {
   return (
     <main className="min-h-screen bg-white">
-      <section className="border-b bg-slate-50 px-4 py-10 sm:py-14">
+      <section className="border-b bg-slate-50 px-4 py-6 sm:py-8">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-5xl">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">
             Sudoku Solver: Step-by-Step Hint &amp; Next Move Explainer
           </h1>
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-gray-700">
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-700 sm:text-base">
             Stuck on a puzzle from the NYT, a newspaper, or another app? Enter the given numbers and press{" "}
             <strong className="font-semibold text-gray-950">Explain Next Step</strong> to see the exact logic behind the
             next move, toggle candidate notes, or solve the entire 9×9 grid at once.
           </p>
-          <div className="mt-8">
+          <div className="mt-5">
             <SudokuSolver />
           </div>
         </div>

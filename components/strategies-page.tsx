@@ -148,51 +148,40 @@ function StrategiesContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 py-8 px-4">
       <div className="max-w-6xl mx-auto">
-        {/* Navigation */}
-        <div className="mb-6">
-          <Link href="/">
-            <Button variant="outline" className="flex items-center gap-2">
-              <Home className="w-4 h-4" />
-              Home
-            </Button>
-          </Link>
-        </div>
-
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Sudoku Strategies & Techniques</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Master advanced solving techniques from beginner to expert level. Learn the strategies used by Sudoku
-            champions.
+        <div className="text-center mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Sudoku Strategies &amp; Techniques</h1>
+          <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">
+            Master solving techniques from Naked Singles to X-Wing and XY-Wing with interactive board examples.
           </p>
         </div>
 
         {/* Quick Navigation */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          <Link href="/how-to-play-sudoku">
-            <Button variant="outline" className="w-full h-16 flex flex-col items-center gap-1">
-              <BookOpen className="w-5 h-5" />
-              <span className="text-sm">How to Play</span>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+          <Link href="/sudoku-practice">
+            <Button variant="outline" className="w-full h-14 flex flex-col items-center gap-1 border-blue-200 bg-blue-50/50 text-blue-800 hover:bg-blue-100">
+              <Brain className="w-4 h-4" />
+              <span className="text-xs sm:text-sm font-semibold">90-Board Logic Drills</span>
             </Button>
           </Link>
-          <Link href="/play">
-            <Button variant="outline" className="w-full h-16 flex flex-col items-center gap-1">
-              <Play className="w-5 h-5" />
-              <span className="text-sm">Practice</span>
+          <Link href="/sudoku-solver">
+            <Button variant="outline" className="w-full h-14 flex flex-col items-center gap-1">
+              <Lightbulb className="w-4 h-4" />
+              <span className="text-xs sm:text-sm">Step-by-Step Solver</span>
+            </Button>
+          </Link>
+          <Link href="/how-to-play-sudoku">
+            <Button variant="outline" className="w-full h-14 flex flex-col items-center gap-1">
+              <BookOpen className="w-4 h-4" />
+              <span className="text-xs sm:text-sm">Beginner Guide</span>
             </Button>
           </Link>
           <Link href="/variants">
-            <Button variant="outline" className="w-full h-16 flex flex-col items-center gap-1">
-              <Target className="w-5 h-5" />
-              <span className="text-sm">Variants</span>
-            </Button>
-          </Link>
-          <Link href="/leaderboard">
-            <Button variant="outline" className="w-full h-16 flex flex-col items-center gap-1">
-              <Users className="w-5 h-5" />
-              <span className="text-sm">Leaderboard</span>
+            <Button variant="outline" className="w-full h-14 flex flex-col items-center gap-1">
+              <Target className="w-4 h-4" />
+              <span className="text-xs sm:text-sm">Variants</span>
             </Button>
           </Link>
         </div>

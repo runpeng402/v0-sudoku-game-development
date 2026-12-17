@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Printer } from "lucide-react"
+import { Download, Play } from "lucide-react"
 import { PrintableSudokuDownloads } from "@/components/printable-sudoku-downloads"
 import { Button } from "@/components/ui/button"
 import { localizedAlternates, defaultOgImage } from "@/lib/seo-locales"
@@ -25,26 +25,32 @@ export const metadata: Metadata = {
 export default function PrintableSudokuPage() {
   return (
     <main className="min-h-screen bg-white">
-      <section className="border-b bg-slate-50 px-4 py-16">
-        <div className="mx-auto max-w-4xl">
-          <Link href="/" className="mb-8 inline-flex text-sm font-medium text-blue-700 hover:text-blue-900">
-            Back to SudokuStudio
-          </Link>
-          <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-5xl">
-            Printable Sudoku Puzzles PDF
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-gray-700">
-            Download free printable Sudoku puzzles for offline practice. Choose easy,
-            medium, hard, or large-print puzzle sheets and use the answer keys to check
-            your work.
-          </p>
-          <div className="mt-8">
-            <Button asChild size="lg">
-              <Link href="/play">
-                <Printer className="mr-2 h-5 w-5" />
-                Play Online First
-              </Link>
-            </Button>
+      <section className="border-b bg-slate-50 px-4 py-8 sm:py-10">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-2xl">
+              <h1 className="text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">
+                Printable Sudoku Puzzles PDF (Free with Answers)
+              </h1>
+              <p className="mt-2 text-base leading-7 text-gray-700">
+                Instant vector PDF downloads for home, classroom, and senior centers. Every sheet includes a full answer
+                key on separate pages.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="default">
+                <Link href="/api/printable-sudoku?level=4-per-page" prefetch={false}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Download 4-Per-Page PDF
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="default">
+                <Link href="/play">
+                  <Play className="mr-2 h-4 w-4" />
+                  Play Online
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

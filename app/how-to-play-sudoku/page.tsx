@@ -104,24 +104,18 @@ export default function HowToPlaySudokuPage() {
     <main className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <section className="border-b bg-slate-50 px-4 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-5xl">How to Play Sudoku: A Beginner&apos;s Guide</h1>
-          <p className="mt-6 text-lg leading-8 text-gray-700">
-            Sudoku is a logic puzzle on a 9x9 grid. You fill the empty squares with the digits 1 to 9 so that no digit
-            repeats in any row, column or 3x3 box. This guide takes about 10 minutes and ends with your first real
-            moves on a board.
+      <section className="border-b bg-slate-50 px-4 py-8 sm:py-10">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">How to Play Sudoku: A Beginner&apos;s Guide</h1>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-gray-700">
+            Sudoku is a logic puzzle on a 9×9 grid. Fill the empty squares with the digits 1 to 9 so that no digit
+            repeats in any row, column, or 3×3 box. Try your first real move on the interactive board right below:
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <a href="#lesson">
-                <Play className="mr-2 h-5 w-5" />
-                Try the free lesson
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/play">Play an easy Sudoku</Link>
-            </Button>
+          <div className="mt-5 rounded-xl border bg-white p-4 shadow-sm sm:p-6">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-blue-700">
+              Interactive 30-Second Beginner Exercise (Find the Missing Digit)
+            </p>
+            <SudokuBeginnerLesson />
           </div>
         </div>
       </section>
