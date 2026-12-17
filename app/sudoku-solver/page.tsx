@@ -4,9 +4,9 @@ import { SudokuSolver } from "@/components/sudoku-solver"
 import { defaultOgImage } from "@/lib/seo-locales"
 
 const url = "https://www.sudokustudio.app/sudoku-solver"
-const title = "Sudoku Solver: Solve Any Puzzle Instantly and Check It Has One Answer"
+const title = "Sudoku Solver Step by Step: Next Step Hint & Logic Explanation"
 const description =
-  "Free online Sudoku solver. Enter or paste a 9x9 puzzle to get the full solution, reveal one square at a time, and check whether the puzzle has a unique answer."
+  "Free online Sudoku solver with step-by-step explanations and candidate notes. Find the next logical move (Naked Single, Hidden Single, Pairs, X-Wing) or solve any 9x9 puzzle instantly."
 
 export const metadata: Metadata = {
   title,
@@ -27,9 +27,9 @@ const faqs = [
       "A proper Sudoku has exactly one answer. If a clue was left out or typed in the wrong square, several grids may fit. Double-check the givens against your newspaper, book or app; one possible solution is still shown.",
   },
   {
-    question: "Can I get a hint without seeing the whole answer?",
+    question: "Can I get a next-step hint with a logic explanation without spoiling the whole puzzle?",
     answer:
-      "Yes. Select an empty square and press Reveal one square. Only that square is filled in, so you can keep solving the rest yourself.",
+      "Yes. Press Explain Next Step to see the exact solving technique (such as Naked Single, Hidden Single, Locked Candidates, Naked Pair, X-Wing, or XY-Wing) and why that move works, or press Show Candidates to view pencil marks across the board.",
   },
   {
     question: "What is the minimum number of clues a Sudoku needs?",
@@ -71,11 +71,13 @@ export default function SudokuSolverPage() {
     <main className="min-h-screen bg-white">
       <section className="border-b bg-slate-50 px-4 py-10 sm:py-14">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-5xl">Sudoku Solver</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-950 md:text-5xl">
+            Sudoku Solver: Step-by-Step Hint &amp; Next Move Explainer
+          </h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-gray-700">
-            Stuck on a puzzle from a newspaper, book or another app? Type the given numbers into the grid or paste the
-            puzzle, then solve it instantly. Reveal a single square if you only want a nudge, and check whether the
-            puzzle really has one answer.
+            Stuck on a puzzle from the NYT, a newspaper, or another app? Enter the given numbers and press{" "}
+            <strong className="font-semibold text-gray-950">Explain Next Step</strong> to see the exact logic behind the
+            next move, toggle candidate notes, or solve the entire 9×9 grid at once.
           </p>
           <div className="mt-8">
             <SudokuSolver />
@@ -98,17 +100,76 @@ export default function SudokuSolverPage() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold text-gray-950">Learn the logic instead of guessing</h2>
+            <h2 className="text-2xl font-bold text-gray-950">
+              How to solve Sudoku when stuck (Why a live board beats AI chat)
+            </h2>
             <p className="mt-4">
-              A solver gives you the answer, but the fun of Sudoku is finding it yourself. When you are stuck, the next
-              move is usually one of a few patterns. Start with{" "}
-              <Link href="/strategies/naked-single" className="text-blue-700 underline underline-offset-4">naked singles</Link> and{" "}
-              <Link href="/strategies/hidden-single" className="text-blue-700 underline underline-offset-4">hidden singles</Link>, then move on to{" "}
-              <Link href="/strategies/locked-candidates" className="text-blue-700 underline underline-offset-4">locked candidates</Link> and{" "}
-              <Link href="/strategies/naked-pairs" className="text-blue-700 underline underline-offset-4">naked pairs</Link>. Hard puzzles often need an{" "}
-              <Link href="/strategies/x-wing" className="text-blue-700 underline underline-offset-4">X-Wing</Link> or an{" "}
-              <Link href="/strategies/xy-wing" className="text-blue-700 underline underline-offset-4">XY-Wing</Link>.
+              Text-based AI chatbots cannot reliably track 81 spatial coordinates, 27 intersecting houses, and pencil-mark
+              eliminations at the same time. When you are stuck on a puzzle, use the interactive grid above to run deterministic
+              candidate deduction in your browser:
             </p>
+            <div className="mt-4 overflow-x-auto rounded-lg border">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b bg-slate-50 text-slate-900">
+                  <tr>
+                    <th className="p-3 font-semibold">Stuck Situation</th>
+                    <th className="p-3 font-semibold">Technique to Check</th>
+                    <th className="p-3 font-semibold">Interactive Action on SudokuStudio</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  <tr>
+                    <td className="p-3">A row, column, or 3×3 box is almost full</td>
+                    <td className="p-3">
+                      <Link href="/strategies/naked-single" className="font-medium text-blue-700 underline">
+                        Naked Single
+                      </Link>
+                    </td>
+                    <td className="p-3">Press <strong>Show Candidates</strong> to spot cells with only 1 pencil mark</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3">Every empty square has 3+ candidates</td>
+                    <td className="p-3">
+                      <Link href="/strategies/hidden-single" className="font-medium text-blue-700 underline">
+                        Hidden Single
+                      </Link>
+                    </td>
+                    <td className="p-3">Press <strong>Explain Next Step</strong> to highlight the house where a digit fits only once</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3">No singles exist anywhere on the board</td>
+                    <td className="p-3">
+                      <Link href="/strategies/locked-candidates" className="font-medium text-blue-700 underline">
+                        Locked Candidates
+                      </Link>{" "}
+                      /{" "}
+                      <Link href="/strategies/naked-pairs" className="font-medium text-blue-700 underline">
+                        Naked Pairs
+                      </Link>
+                    </td>
+                    <td className="p-3">Use <strong>Explain Next Step</strong> to eliminate blocked pencil marks first</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3">Hard / NYT / Expert endgame bottleneck</td>
+                    <td className="p-3">
+                      <Link href="/strategies/x-wing" className="font-medium text-blue-700 underline">
+                        X-Wing
+                      </Link>{" "}
+                      /{" "}
+                      <Link href="/strategies/xy-wing" className="font-medium text-blue-700 underline">
+                        XY-Wing
+                      </Link>
+                    </td>
+                    <td className="p-3">
+                      Run <strong>Explain Next Step</strong> or train on{" "}
+                      <Link href="/sudoku-practice" className="font-medium text-blue-700 underline">
+                        interactive X-Wing / XY-Wing boards
+                      </Link>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p className="mt-4">
               Prefer to play with step-by-step hints that explain each move? Open the{" "}
               <Link href="/play" className="text-blue-700 underline underline-offset-4">online Sudoku game</Link> or try today&apos;s{" "}

@@ -3,6 +3,7 @@ Allow: /
 Allow: /_next/static/
 Allow: /images/
 Allow: /icons/
+Allow: /llms.txt
 
 Disallow: /admin/
 Disallow: /api/
@@ -11,5 +12,20 @@ Disallow: /user-center
 Disallow: /private/
 Disallow: /search
 Disallow: /*?*
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://www.sudokustudio.app/sitemap.xml

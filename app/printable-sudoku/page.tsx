@@ -58,6 +58,9 @@ export default function PrintableSudokuPage() {
               ["/printable-sudoku/easy", "Easy printable Sudoku", "Beginner puzzles with many givens"],
               ["/printable-sudoku/with-answers", "Sudoku with answers", "Every pack includes full solutions"],
               ["/printable-sudoku/large-print", "Large print Sudoku", "Big digits for seniors and low vision"],
+              ["/printable-sudoku/4-per-page", "4 per page Sudoku PDF", "Compact 4-grid sheets to save paper"],
+              ["/printable-sudoku/for-kids-4x4", "4x4 Sudoku for kids", "Kindergarten & ages 4–8 beginner grids"],
+              ["/printable-sudoku/6x6-for-kids", "6x6 Sudoku for kids", "Elementary ages 7–11 logic sheets"],
             ].map(([href, title, note]) => (
               <Link key={href} href={href} className="rounded-lg border p-4 hover:border-blue-300">
                 <span className="block font-semibold text-gray-950">{title}</span>

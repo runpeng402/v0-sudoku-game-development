@@ -102,6 +102,9 @@ export default function TechniqueGuidePage({ params }: { params: { slug: string 
             <Button asChild>
               <Link href={`/sudoku-practice?topic=${guide.practiceTopic}`}>Practice {guide.name.split(" (")[0]}</Link>
             </Button>
+            <Button asChild variant="secondary">
+              <Link href="/sudoku-solver">Check Your Own Board in Step-by-Step Solver</Link>
+            </Button>
             <Button asChild variant="outline">
               <Link href="/play">Play Sudoku with hints</Link>
             </Button>

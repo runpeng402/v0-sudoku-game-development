@@ -53,6 +53,9 @@ const groups = [
       ["/printable-sudoku/easy", "Easy Printable Sudoku"],
       ["/printable-sudoku/with-answers", "Printable Sudoku with Answers"],
       ["/printable-sudoku/large-print", "Large Print Sudoku"],
+      ["/printable-sudoku/4-per-page", "Printable Sudoku 4 Per Page"],
+      ["/printable-sudoku/for-kids-4x4", "4x4 Sudoku for Kids Printable"],
+      ["/printable-sudoku/6x6-for-kids", "6x6 Sudoku Printable for Kids"],
     ],
   },
   {

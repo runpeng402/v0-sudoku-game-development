@@ -2,6 +2,8 @@ import Link from "next/link"
 import { BookOpen, Brain, CalendarDays, CheckCircle, Clock, FileText, Play, Printer, Target, Wand2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { DailySudokuGame } from "@/components/daily-sudoku-game"
+import { dailyDateKey, dailyDifficulties, dailyPuzzle } from "@/lib/daily-sudoku"
 import { homeCopy, htmlLangByLocale, localizedPath, localizedUrl, pageCopy, siteUrl, type SeoLocale } from "@/lib/seo-locales"
 
 interface SeoHomePageProps {
@@ -10,17 +12,8 @@ interface SeoHomePageProps {
 
 export function SeoHomePage({ locale }: SeoHomePageProps) {
   const copy = homeCopy[locale]
-  const puzzlePreview = [
-    5, 3, 0, 0, 7, 0, 0, 0, 0,
-    6, 0, 0, 1, 9, 5, 0, 0, 0,
-    0, 9, 8, 0, 0, 0, 0, 6, 0,
-    8, 0, 0, 0, 6, 0, 0, 0, 3,
-    4, 0, 0, 8, 0, 3, 0, 0, 1,
-    7, 0, 0, 0, 2, 0, 0, 0, 6,
-    0, 6, 0, 0, 0, 0, 2, 8, 0,
-    0, 0, 0, 4, 1, 9, 0, 0, 5,
-    0, 0, 0, 0, 8, 0, 0, 7, 9,
-  ]
+  const todayKey = dailyDateKey()
+  const homePuzzles = dailyDifficulties.map((difficulty) => dailyPuzzle(todayKey, difficulty))
   const learning = [
     { href: localizedPath(locale, pageCopy.howToPlay.path), title: copy.learn, icon: BookOpen },
     { href: localizedPath(locale, pageCopy.rules.path), title: copy.rules, icon: FileText },
@@ -95,33 +88,26 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
               ))}
             </div>
 
-            <div className="mx-auto mt-12 w-full max-w-[360px] rounded-lg border bg-white p-4 shadow-sm">
-              <div className="mb-3 flex items-center justify-between">
+            <div className="mx-auto mt-10 w-full max-w-5xl rounded-xl border bg-white p-4 text-left shadow-sm sm:p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                 <div>
-                  <p className="text-sm font-semibold text-gray-950">{copy.play}</p>
-                  <p className="text-xs text-gray-500">9x9 Sudoku</p>
+                  <p className="text-sm font-semibold text-gray-950">
+                    {locale === "zh" ? "立即在线畅玩 9×9 数独（无需跳转）" : locale === "es" ? "Juega Sudoku 9×9 aquí mismo" : "Play Instant 9×9 Sudoku (Easy, Medium & Hard)"}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {locale === "zh" ? "点击任意空格即可填数、记候选笔记或获取提示" : locale === "es" ? "Haz clic en cualquier casilla para escribir números o notas" : "Click any empty square to type 1–9, toggle pencil notes, or reveal a hint"}
+                  </p>
                 </div>
-                <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">Easy</span>
+                <div className="flex flex-wrap gap-2 text-xs">
+                  <Link href="/sudoku-solver" className="rounded bg-blue-50 px-2.5 py-1 font-medium text-blue-700 hover:bg-blue-100">
+                    {locale === "zh" ? "卡关？单步推理解析器 →" : locale === "es" ? "Solucionador paso a paso →" : "Stuck? Step-by-Step Solver →"}
+                  </Link>
+                  <Link href={playHref} className="rounded bg-slate-100 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-200">
+                    {locale === "zh" ? "无限题库模式 →" : locale === "es" ? "Modo ilimitado →" : "Unlimited Mode →"}
+                  </Link>
+                </div>
               </div>
-              <div className="grid grid-cols-9 border-2 border-gray-900 bg-gray-900">
-                {puzzlePreview.map((value, index) => {
-                  const row = Math.floor(index / 9)
-                  const col = index % 9
-                  return (
-                    <div
-                      key={index}
-                      className={`flex aspect-square items-center justify-center bg-white text-sm font-semibold text-gray-900 ${
-                        col === 2 || col === 5 ? "border-r-2 border-r-gray-900" : "border-r border-r-gray-200"
-                      } ${row === 2 || row === 5 ? "border-b-2 border-b-gray-900" : "border-b border-b-gray-200"}`}
-                    >
-                      {value || ""}
-                    </div>
-                  )
-                })}
-              </div>
-              <Button asChild className="mt-4 w-full">
-                <Link href={playHref}>{copy.play}</Link>
-              </Button>
+              <DailySudokuGame puzzles={homePuzzles} />
             </div>
           </div>
         </section>

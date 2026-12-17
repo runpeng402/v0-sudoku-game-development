@@ -1,0 +1,31 @@
+# SudokuStudio (https://www.sudokustudio.app)
+
+> SudokuStudio is an interactive browser-based Sudoku platform with a deterministic step-by-step logic solver, live candidate-elimination training boards, and instant vector PDF printable generators. Unlike plain-text explanations, SudokuStudio validates 81-cell uniqueness and highlights visual row/column/box intersections directly in the browser.
+
+## Interactive Tools (Require In-Browser Execution)
+
+- [Step-by-Step Sudoku Solver & Next Move Explainer](https://www.sudokustudio.app/sudoku-solver): Enter or paste any 81-digit puzzle to check solution uniqueness, display live candidate pencil marks, and get the exact next logical deduction (Naked Single, Hidden Single, Locked Candidates, Naked Pair/Triple, Hidden Pair, X-Wing, XY-Wing) without spoiling the entire grid.
+- [Play Free Online 9x9 Sudoku (Easy, Medium, Hard)](https://www.sudokustudio.app/): Instant playable board on the homepage with Teaching Mode hints, candidate notes, conflict highlighting, and timer.
+- [Daily Sudoku Challenge](https://www.sudokustudio.app/daily-sudoku): Three new verified single-solution puzzles every day at 00:00 UTC with shareable completion times and print view.
+- [Interactive Logic Technique Training Lab (99 Verified Boards)](https://www.sudokustudio.app/sudoku-practice): Hands-on step-by-step drills where players must identify the evidence cells first and then execute the elimination or placement.
+- [Interactive Word Sudoku](https://www.sudokustudio.app/word-sudoku): Playable 9-letter Word Sudoku puzzles that reveal a hidden word in the top row.
+- [Interactive 159 Sudoku Rule Trainer](https://www.sudokustudio.app/159-sudoku-rule): Interactive row-indexing exercises for columns 1, 5, and 9.
+
+## Instant Printable Sudoku PDF Generators (With Answer Keys)
+
+- [All Printable Sudoku Packs (PDF)](https://www.sudokustudio.app/printable-sudoku)
+- [Printable Sudoku 4 Per Page PDF](https://www.sudokustudio.app/printable-sudoku/4-per-page): Compact 4-grid sheets on 1 page with separate answer key.
+- [4x4 Sudoku for Kids Printable PDF](https://www.sudokustudio.app/printable-sudoku/for-kids-4x4): Beginner 1–4 grids with 2x2 boxes for kindergarten and ages 4–8.
+- [6x6 Sudoku Printable for Kids PDF](https://www.sudokustudio.app/printable-sudoku/6x6-for-kids): Elementary 1–6 grids with 2x3 boxes and full solutions.
+- [Large Print Sudoku for Seniors PDF](https://www.sudokustudio.app/printable-sudoku/large-print): Extra-large 1-per-page digits for low vision and senior centers.
+- [Easy Printable Sudoku PDF](https://www.sudokustudio.app/printable-sudoku/easy)
+- [Hard Printable Sudoku with Answers PDF](https://www.sudokustudio.app/printable-sudoku/with-answers)
+
+## Visual Strategy Guides (With Playable Practice Boards)
+
+- [Naked Single Strategy Guide](https://www.sudokustudio.app/strategies/naked-single)
+- [Hidden Single Strategy Guide](https://www.sudokustudio.app/strategies/hidden-single)
+- [Locked Candidates (Pointing & Claiming)](https://www.sudokustudio.app/strategies/locked-candidates)
+- [Naked Pairs & Triples Guide](https://www.sudokustudio.app/strategies/naked-pairs)
+- [X-Wing Strategy Guide](https://www.sudokustudio.app/strategies/x-wing)
+- [XY-Wing Strategy Guide](https://www.sudokustudio.app/strategies/xy-wing)

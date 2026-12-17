@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -24,7 +24,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -103,7 +103,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/printable-sudoku" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -112,7 +112,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/printable-sudoku" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -121,7 +121,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://www.sudokustudio.app/zh/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.sudokustudio.app/es/printable-sudoku" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sudokustudio.app/printable-sudoku" />
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -153,12 +153,12 @@
   </url>
   <url>
     <loc>https://www.sudokustudio.app/daily-sudoku</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/sudoku-solver</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://www.sudokustudio.app/sudoku-rules-pdf</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -203,57 +203,72 @@
   </url>
   <url>
     <loc>https://www.sudokustudio.app/sitemap</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/naked-single</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/hidden-single</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/locked-candidates</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/naked-pairs</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/hidden-pairs</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/x-wing</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/strategies/xy-wing</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/printable-sudoku/easy</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/printable-sudoku/with-answers</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.sudokustudio.app/printable-sudoku/large-print</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/printable-sudoku/4-per-page</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/printable-sudoku/for-kids-4x4</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.sudokustudio.app/printable-sudoku/6x6-for-kids</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
   </url>
   <url>

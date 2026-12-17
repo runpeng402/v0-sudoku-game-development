@@ -13,7 +13,7 @@ interface PrintableTopic {
   metaTitle: string
   metaDescription: string
   intro: string
-  downloadLevel: "easy" | "medium" | "hard" | "large-print"
+  downloadLevel: "easy" | "medium" | "hard" | "large-print" | "4-per-page" | "4x4-kids" | "6x6-kids"
   downloadLabel: string
   includes: string[]
   whoFor: string
@@ -135,6 +135,123 @@ const topics: PrintableTopic[] = [
       {
         question: "Can I use these in a care home or senior center?",
         answer: "Yes. You may print as many copies as you need for free, non-commercial use.",
+      },
+    ],
+  },
+  {
+    slug: "4-per-page",
+    h1: "Printable Sudoku Puzzles 4 Per Page (Free PDF)",
+    metaTitle: "Printable Sudoku Puzzles 4 Per Page: Compact Free PDF with Answers",
+    metaDescription:
+      "Download free printable Sudoku puzzles with 4 grids per page. Save paper for classrooms, travel, and daily logic practice, with a complete answer sheet.",
+    intro:
+      "When you want a full week of puzzles on a single sheet of paper, 4-per-page Sudoku printouts are the most practical format. Each page fits four crisp 9×9 grids with comfortable margins and a separate answer key page.",
+    downloadLevel: "4-per-page",
+    downloadLabel: "Download 4-per-page Sudoku PDF",
+    includes: [
+      "4 compact 9×9 Sudoku puzzles on a single page",
+      "Saves 75% paper for classrooms, clubs, and travel folders",
+      "Full 4-grid solution sheet on the second page",
+      "Clean vector grid lines that stay sharp at any printer DPI",
+    ],
+    whoFor: "4-per-page Sudoku sheets are ideal for teachers printing classroom handouts, commuters, and daily solvers who dislike carrying thick puzzle books.",
+    tips: [
+      "Use a fine-tip 0.5mm mechanical pencil if you write candidate notes inside compact cells.",
+      "Fold the printed sheet into quarters so you can focus on one grid at a time.",
+      "Print the solution page on a separate sheet for quick classroom grading.",
+    ],
+    faqs: [
+      {
+        question: "How many puzzles are in the 4-per-page PDF download?",
+        answer:
+          "Each download includes 4 unique 9×9 Sudoku puzzles arranged in a 2×2 layout on page 1, followed by all 4 complete solutions on page 2.",
+      },
+      {
+        question: "Are the numbers still readable with 4 Sudoku grids on one page?",
+        answer:
+          "Yes. Every grid uses crisp vector typography with bold 3×3 box borders so digits stay clear on standard US Letter and A4 paper.",
+      },
+      {
+        question: "Can teachers photocopy these 4-per-page sheets for students?",
+        answer: "Yes. All SudokuStudio printable sheets are free for classroom, school club, and home use.",
+      },
+    ],
+  },
+  {
+    slug: "for-kids-4x4",
+    h1: "4x4 Sudoku for Kids Printable (Free PDF with Answers)",
+    metaTitle: "4x4 Sudoku for Kids Printable: Free Easy Beginner Grids (PDF)",
+    metaDescription:
+      "Free 4x4 printable Sudoku puzzles for kids and kindergarten beginners. Uses digits 1 to 4 with 2x2 boxes and full answer keys.",
+    intro:
+      "4×4 Sudoku is the easiest way to introduce children (ages 4 to 8) to logic puzzles. Instead of nine numbers, kids only place the digits 1, 2, 3, and 4 so every row, column, and 2×2 box has one of each.",
+    downloadLevel: "4x4-kids",
+    downloadLabel: "Download 4x4 Kids Sudoku PDF",
+    includes: [
+      "4 beginner-friendly 4×4 Sudoku grids on page 1",
+      "Large, kid-friendly squares with room for crayons or thick pencils",
+      "Uses only numbers 1 to 4 and bold 2×2 mini boxes",
+      "Complete answer key on page 2 for parents and teachers",
+    ],
+    whoFor: "Designed for kindergarten and early elementary kids (ages 4–8), homeschool parents, and math centers.",
+    tips: [
+      "Start with a row or 2×2 box that already has 3 numbers filled in.",
+      "Ask your child to count from 1 to 4 out loud to spot the missing number.",
+      "Once 4×4 feels easy, step up to our 6×6 kids printable pack.",
+    ],
+    faqs: [
+      {
+        question: "What age is 4x4 Sudoku best for?",
+        answer:
+          "4×4 Sudoku works well for children ages 4 to 8 who can recognize the numbers 1 through 4.",
+      },
+      {
+        question: "How do the boxes work in 4x4 Sudoku?",
+        answer:
+          "A 4×4 grid is divided into four 2×2 boxes. Each row, each column, and each 2×2 box must contain the numbers 1, 2, 3, and 4 exactly once.",
+      },
+      {
+        question: "Does the 4x4 printable PDF include answers?",
+        answer: "Yes. Page 2 of the PDF shows the completed solution for all four 4×4 puzzles.",
+      },
+    ],
+  },
+  {
+    slug: "6x6-for-kids",
+    h1: "6x6 Sudoku Printable for Kids (Free PDF with Answers)",
+    metaTitle: "6x6 Sudoku Printable for Kids: Free 1-6 Logic Puzzles (PDF)",
+    metaDescription:
+      "Download free 6x6 printable Sudoku puzzles for kids (ages 7–11). Uses numbers 1 to 6 with 2x3 boxes and a complete answer key.",
+    intro:
+      "6×6 Sudoku bridges the gap between mini 4×4 grids and full 9×9 Sudoku. Using the numbers 1 through 6 and six 2×3 rectangular boxes, it gives elementary and middle-school kids a rewarding logic workout without overwhelming them.",
+    downloadLevel: "6x6-kids",
+    downloadLabel: "Download 6x6 Kids Sudoku PDF",
+    includes: [
+      "4 unique 6×6 Sudoku puzzles using digits 1 to 6",
+      "Clear 2×3 bold box borders and generous writing space",
+      "Full answer key on the second page",
+      "Ready to print on standard US Letter or A4 paper",
+    ],
+    whoFor: "Great for kids ages 7 to 11, upper-elementary classrooms, and beginners preparing for 9×9 Sudoku.",
+    tips: [
+      "Check the 2×3 boxes first—any box with four or five givens can be solved right away.",
+      "Cross-hatch one number (like 1 or 6) across adjacent rows to narrow down its spot.",
+      "Encourage kids to write tiny pencil candidates when two squares remain in a box.",
+    ],
+    faqs: [
+      {
+        question: "What are the rules for 6x6 Sudoku?",
+        answer:
+          "Fill the grid so every row, every column, and every 2×3 bold box contains the digits 1, 2, 3, 4, 5, and 6 exactly once.",
+      },
+      {
+        question: "Why use 6x6 Sudoku before 9x9?",
+        answer:
+          "A 6×6 grid has 36 squares instead of 81, so children can practice scanning rows, columns, and boxes and finish a puzzle in 5 to 10 minutes.",
+      },
+      {
+        question: "Are solutions included in the 6x6 PDF?",
+        answer: "Yes. Every 6×6 printable download includes full solutions on the second page.",
       },
     ],
   },

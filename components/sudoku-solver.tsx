@@ -1,12 +1,122 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import Link from "next/link"
+import { Lightbulb, Sparkles, Wand2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { NumberPad, SudokuBoardGrid, findConflicts } from "@/components/sudoku-board-grid"
 import { solveSudoku } from "@/lib/sudoku-generator"
+import {
+  findCourseDeductions,
+  hiddenSingleArea,
+  reasoningCandidates,
+  type CourseTechnique,
+} from "@/lib/sudoku-reasoning"
 
 const examplePuzzle = "530070000600195000098000060800060003400803001700020006060000280000419005000080079"
+const presetBoards: Array<{ name: string; tag: string; grid: string }> = [
+  {
+    name: "Hidden Single Stuck Board",
+    tag: "Beginner",
+    grid: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+  },
+  {
+    name: "Naked Pair / Locked Candidates",
+    tag: "Intermediate",
+    grid: "000260701680070090190004500820100040004602900050003028009300074040050036703018000",
+  },
+  {
+    name: "Hard Newspaper Grid (X-Wing / Wing)",
+    tag: "Hard",
+    grid: "000000907000420180000705026100904000050000040000507009920108000034059000507000000",
+  },
+]
 const empty = () => Array<number>(81).fill(0)
+
+const coordLabel = (index: number) => `R${Math.floor(index / 9) + 1}C${(index % 9) + 1}`
+
+interface LogicalStepExplanation {
+  techniqueName: string
+  techniqueSlug: string
+  actionKind: "fill" | "eliminate"
+  target: number
+  digit: number
+  evidence: number[]
+  summary: string
+  whyText: string
+}
+
+const TECHNIQUE_ORDER: Array<{
+  key: CourseTechnique
+  name: string
+  slug: string
+  actionKind: "fill" | "eliminate"
+}> = [
+  { key: "single", name: "Naked Single", slug: "naked-single", actionKind: "fill" },
+  { key: "hidden", name: "Hidden Single", slug: "hidden-single", actionKind: "fill" },
+  { key: "locked", name: "Locked Candidates", slug: "locked-candidates", actionKind: "eliminate" },
+  { key: "pair", name: "Naked Pair", slug: "naked-pairs", actionKind: "eliminate" },
+  { key: "triple", name: "Naked Triple", slug: "naked-pairs", actionKind: "eliminate" },
+  { key: "hidden-set", name: "Hidden Pair / Triple", slug: "hidden-single", actionKind: "eliminate" },
+  { key: "x-wing", name: "X-Wing", slug: "x-wing", actionKind: "eliminate" },
+  { key: "wing", name: "XY-Wing", slug: "xy-wing", actionKind: "eliminate" },
+]
+
+function explainNextLogicalMove(board: number[]): { marks: number[][]; step: LogicalStepExplanation | null } {
+  const marks = reasoningCandidates(board)
+  for (const tech of TECHNIQUE_ORDER) {
+    const deductions = findCourseDeductions(marks, tech.key)
+    if (!deductions.length) continue
+    const d = deductions[0]
+    const targetCoord = coordLabel(d.target)
+    const evidenceCoords = d.evidence.map(coordLabel).join(", ")
+    if (tech.key === "single") {
+      return {
+        marks,
+        step: {
+          techniqueName: tech.name,
+          techniqueSlug: tech.slug,
+          actionKind: "fill",
+          target: d.target,
+          digit: d.digit,
+          evidence: d.evidence,
+          summary: `Place ${d.digit} in ${targetCoord} (${tech.name})`,
+          whyText: `Every other digit (1–9 except ${d.digit}) already appears in ${targetCoord}'s row, column, or 3×3 box, leaving ${d.digit} as the only possible candidate.`,
+        },
+      }
+    }
+    if (tech.key === "hidden") {
+      const area = hiddenSingleArea(marks, d)
+      return {
+        marks,
+        step: {
+          techniqueName: tech.name,
+          techniqueSlug: tech.slug,
+          actionKind: "fill",
+          target: d.target,
+          digit: d.digit,
+          evidence: d.evidence,
+          summary: `Place ${d.digit} in ${targetCoord} (${tech.name} in ${area.label})`,
+          whyText: `In ${area.label}, no other empty square can hold ${d.digit} without conflicting with existing clues. Therefore ${targetCoord} must be ${d.digit}.`,
+        },
+      }
+    }
+    return {
+      marks,
+      step: {
+        techniqueName: tech.name,
+        techniqueSlug: tech.slug,
+        actionKind: "eliminate",
+        target: d.target,
+        digit: d.digit,
+        evidence: d.evidence,
+        summary: `Eliminate candidate ${d.digit} from ${targetCoord} (${tech.name})`,
+        whyText: `The pattern across ${evidenceCoords} locks candidate ${d.digit}, which rules out ${d.digit} from ${targetCoord}.`,
+      },
+    }
+  }
+  return { marks, step: null }
+}
 
 type Status =
   | { kind: "idle" | "solved" | "multiple" | "unsolvable" | "conflict" | "tooFew" | "importError" }
@@ -34,13 +144,24 @@ export function SudokuSolver() {
   const [selected, setSelected] = useState<number | null>(0)
   const [status, setStatus] = useState<Status>({ kind: "idle" })
   const [importText, setImportText] = useState("")
+  const [showCandidates, setShowCandidates] = useState(false)
+  const [stepExplanation, setStepExplanation] = useState<LogicalStepExplanation | null>(null)
 
   const conflicts = useMemo(() => findConflicts(givens), [givens])
-  const display = solution ?? givens.map((value, index) => value || revealed[index])
+  const activeBoard = useMemo(
+    () => solution ?? givens.map((value, index) => value || revealed[index]),
+    [givens, revealed, solution],
+  )
+  const candidateNotes = useMemo(
+    () => (showCandidates && !solution ? reasoningCandidates(activeBoard) : undefined),
+    [activeBoard, showCandidates, solution],
+  )
+  const display = activeBoard
 
   const resetResult = () => {
     setSolution(null)
     setRevealed(empty())
+    setStepExplanation(null)
     setStatus({ kind: "idle" })
   }
 
@@ -85,6 +206,33 @@ export function SudokuSolver() {
     setStatus({ kind: "revealed", row: Math.floor(target / 9) + 1, col: (target % 9) + 1, value: result.solution[target] })
   }
 
+  const handleExplainNextStep = () => {
+    const result = solveCurrent()
+    if (!("solution" in result)) {
+      setStepExplanation(null)
+      setStatus({ kind: result.kind })
+      return
+    }
+    const { step } = explainNextLogicalMove(activeBoard)
+    if (step) {
+      setStepExplanation(step)
+      setSelected(step.target)
+      if (step.actionKind === "fill") {
+        setRevealed((current) => current.map((old, index) => (index === step.target ? step.digit : old)))
+        setStatus({
+          kind: "revealed",
+          row: Math.floor(step.target / 9) + 1,
+          col: (step.target % 9) + 1,
+          value: step.digit,
+        })
+      } else {
+        setShowCandidates(true)
+      }
+      return
+    }
+    handleReveal()
+  }
+
   const handleImport = () => {
     const compact = importText.replace(/\s/g, "")
     if (!/^[0-9.]{81}$/.test(compact)) {
@@ -120,6 +268,7 @@ export function SudokuSolver() {
         <SudokuBoardGrid
           label="Sudoku solver grid"
           values={display}
+          notes={candidateNotes}
           selected={selected}
           onSelect={setSelected}
           onInput={setCell}
@@ -127,15 +276,26 @@ export function SudokuSolver() {
         />
         <NumberPad onPick={(value) => selected !== null && setCell(selected, value)} disabled={selected === null} />
         <div className="mx-auto flex max-w-[460px] flex-wrap gap-2">
-          <Button onClick={handleSolve}>Solve</Button>
+          <Button onClick={handleExplainNextStep} className="bg-blue-700 hover:bg-blue-800">
+            <Lightbulb className="mr-1.5 h-4 w-4" />
+            Explain Next Step
+          </Button>
+          <Button variant="secondary" onClick={handleSolve}>
+            <Wand2 className="mr-1.5 h-4 w-4" />
+            Solve All
+          </Button>
+          <Button variant="outline" onClick={() => setShowCandidates((prev) => !prev)}>
+            <Sparkles className="mr-1.5 h-4 w-4" />
+            {showCandidates ? "Hide Candidates" : "Show Candidates"}
+          </Button>
           <Button variant="outline" onClick={handleReveal}>
-            Reveal one square
+            Reveal 1 Square
           </Button>
           <Button variant="outline" onClick={() => selected !== null && setCell(selected, 0)}>
             Erase
           </Button>
           <Button variant="outline" onClick={clearAll}>
-            Clear grid
+            Clear
           </Button>
         </div>
       </div>
@@ -144,6 +304,30 @@ export function SudokuSolver() {
         <p role="status" aria-live="polite" className={`rounded-lg border bg-white p-4 text-sm leading-6 ${message.tone}`}>
           {message.text}
         </p>
+
+        {stepExplanation && (
+          <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-4 text-sm leading-6 text-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded bg-blue-700 px-2 py-0.5 text-xs font-semibold text-white">
+                Next Step Technique: {stepExplanation.techniqueName}
+              </span>
+              <Link
+                href={`/strategies/${stepExplanation.techniqueSlug}`}
+                className="text-xs font-medium text-blue-700 underline hover:text-blue-900"
+              >
+                How {stepExplanation.techniqueName} works →
+              </Link>
+            </div>
+            <p className="mt-2 font-semibold text-slate-950">{stepExplanation.summary}</p>
+            <p className="mt-1 text-slate-700">{stepExplanation.whyText}</p>
+            <div className="mt-3 border-t border-blue-200 pt-2.5 text-xs text-slate-700">
+              Want to spot <strong className="font-semibold">{stepExplanation.techniqueName}</strong> without a solver?{" "}
+              <Link href="/sudoku-practice" className="font-semibold text-blue-700 underline hover:text-blue-900">
+                Practice 9 free interactive drills in our 90-Board Logic Training Pack →
+              </Link>
+            </div>
+          </div>
+        )}
         <div className="rounded-lg border bg-white p-4">
           <label htmlFor="sudoku-import" className="text-sm font-semibold text-slate-900">
             Paste a puzzle
@@ -165,6 +349,27 @@ export function SudokuSolver() {
             <Button variant="outline" size="sm" onClick={loadExample}>
               Load an example
             </Button>
+          </div>
+          <div className="mt-4 border-t pt-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Or test a stuck board preset in 1 click:
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {presetBoards.map((preset) => (
+                <button
+                  key={preset.name}
+                  type="button"
+                  onClick={() => {
+                    setGivens([...preset.grid].map(Number))
+                    setImportText(preset.grid)
+                    resetResult()
+                  }}
+                  className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800"
+                >
+                  {preset.name} <span className="text-slate-400">({preset.tag})</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -45,7 +45,7 @@ for (const match of guideSource.matchAll(/slug: "([^"]+)"/g)) {
   pages.push({ path: `/strategies/${match[1]}`, locales: ["en"], files: ["lib/technique-guides.ts", "app/strategies/[slug]/page.tsx"], priority: "0.7" })
 }
 
-for (const slug of ["easy", "with-answers", "large-print"]) {
+for (const slug of ["easy", "with-answers", "large-print", "4-per-page", "for-kids-4x4", "6x6-for-kids"]) {
   pages.push({ path: `/printable-sudoku/${slug}`, locales: ["en"], files: ["app/printable-sudoku/[topic]/page.tsx"], priority: "0.7" })
 }
 
