@@ -8,12 +8,14 @@ interface SeoLanguageLinksProps {
 
 export function SeoLanguageLinks({ locale, path = "/" }: SeoLanguageLinksProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm" aria-label="Language versions">
+    <div className="flex flex-wrap items-center gap-2 text-sm" aria-label={locale === "zh" ? "语言" : locale === "es" ? "Idiomas" : "Language versions"}>
       {locales.map((item) => (
         <Link
           key={item}
           href={localizedPath(item, path)}
           hrefLang={item}
+          lang={item}
+          aria-current={item === locale ? "page" : undefined}
           className={
             item === locale
               ? "rounded border border-blue-200 bg-blue-50 px-3 py-1 font-semibold text-blue-700"

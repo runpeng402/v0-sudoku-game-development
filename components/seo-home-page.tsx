@@ -90,7 +90,7 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
             </div>
 
             <div className="mt-3 w-full rounded-xl border bg-white p-3.5 text-left shadow-sm sm:p-4">
-              <DailySudokuGame puzzles={homePuzzles} />
+              <DailySudokuGame locale={locale} puzzles={homePuzzles} />
             </div>
 
             <p className="mt-3 text-center text-xs leading-5 text-gray-600 sm:text-sm">{copy.intro}</p>

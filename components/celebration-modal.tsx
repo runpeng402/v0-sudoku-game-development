@@ -30,6 +30,7 @@ export function CelebrationModal({
   gameType,
 }: CelebrationModalProps) {
   const { t } = useTranslation()
+  const difficulty = t(`game.difficulty.${gameStats.difficulty.toLowerCase()}`, gameStats.difficulty)
   const [showConfetti, setShowConfetti] = useState(false)
   const [animationPhase, setAnimationPhase] = useState(0)
 
@@ -59,11 +60,11 @@ export function CelebrationModal({
 
   const getPerformanceRating = () => {
     if (gameStats.mistakes === 0 && gameStats.hintsUsed === 0) {
-      return { rating: "Perfect!", color: "text-yellow-500", stars: 3 }
+      return { rating: t("celebration.perfect"), color: "text-yellow-500", stars: 3 }
     } else if (gameStats.mistakes <= 2 && gameStats.hintsUsed <= 3) {
-      return { rating: "Excellent!", color: "text-green-500", stars: 2 }
+      return { rating: t("celebration.excellent"), color: "text-green-500", stars: 2 }
     } else {
-      return { rating: "Good Job!", color: "text-blue-500", stars: 1 }
+      return { rating: t("celebration.good"), color: "text-blue-500", stars: 1 }
     }
   }
 
@@ -164,7 +165,7 @@ export function CelebrationModal({
               </div>
               <div className="bg-green-50 p-3 rounded-lg">
                 <Target className="w-5 h-5 mx-auto mb-1 text-green-600" />
-                <div className="font-semibold text-green-800">{gameStats.difficulty}</div>
+                <div className="font-semibold text-green-800">{difficulty}</div>
                 <div className="text-green-600">{t("celebration.difficulty", "Difficulty")}</div>
               </div>
               <div className="bg-purple-50 p-3 rounded-lg">
@@ -207,10 +208,10 @@ export function CelebrationModal({
               variant="outline"
               className="w-full"
               onClick={() => {
-                const shareText = `I just completed a ${gameStats.difficulty} Sudoku in ${formatTime(gameStats.time)}! ${performance.rating}`
+                const shareText = t("celebration.shareText", { difficulty, time: formatTime(gameStats.time), rating: performance.rating })
                 if (navigator.share) {
                   navigator.share({
-                    title: "Sudoku Achievement",
+                    title: t("celebration.title"),
                     text: shareText,
                     url: window.location.href,
                   })

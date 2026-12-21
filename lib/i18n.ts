@@ -5,6 +5,32 @@ import { initReactI18next } from "react-i18next"
 const resources = {
   en: {
     translation: {
+      celebration: {
+        perfect: "Perfect!",
+        excellent: "Excellent!",
+        good: "Good Job!",
+        title: "Sudoku Achievement",
+        shareText: "I just completed a {{difficulty}} Sudoku in {{time}}! {{rating}}",
+        miniComplete: "Mini Sudoku Complete!",
+        complete: "Puzzle Complete!",
+        personalBest: "Personal Best!",
+        time: "Time",
+        difficulty: "Difficulty",
+        hints: "Hints",
+        mistakes: "Mistakes",
+        playFull: "Try Full 9x9 Sudoku",
+        newGame: "New Game",
+        continue: "Continue",
+        copied: "Achievement copied to clipboard!",
+        share: "Share Achievement",
+        messages: {
+          brilliant: "Brilliant solving!",
+          amazing: "Amazing work!",
+          fantastic: "Fantastic job!",
+          outstanding: "Outstanding performance!",
+          excellent: "Excellent puzzle solving!",
+        },
+      },
       nav: {
         home: "Home",
         howToPlay: "How to Play",
@@ -343,6 +369,32 @@ const resources = {
   },
   zh: {
     translation: {
+      celebration: {
+        perfect: "完美！",
+        excellent: "太棒了！",
+        good: "做得好！",
+        title: "数独成绩",
+        shareText: "我用 {{time}} 完成了{{difficulty}}难度的数独！{{rating}}",
+        miniComplete: "迷你数独已完成！",
+        complete: "数独已完成！",
+        personalBest: "个人最佳！",
+        time: "用时",
+        difficulty: "难度",
+        hints: "提示次数",
+        mistakes: "错误次数",
+        playFull: "挑战 9×9 数独",
+        newGame: "新游戏",
+        continue: "继续",
+        copied: "成绩已复制到剪贴板！",
+        share: "分享成绩",
+        messages: {
+          brilliant: "解得真漂亮！",
+          amazing: "表现惊艳！",
+          fantastic: "做得太棒了！",
+          outstanding: "表现出色！",
+          excellent: "推理非常精彩！",
+        },
+      },
       nav: {
         home: "首页",
         howToPlay: "游戏规则",
@@ -676,6 +728,32 @@ const resources = {
   },
   es: {
     translation: {
+      celebration: {
+        perfect: "¡Perfecto!",
+        excellent: "¡Excelente!",
+        good: "¡Bien hecho!",
+        title: "Logro de sudoku",
+        shareText: "¡He resuelto un sudoku de nivel {{difficulty}} en {{time}}! {{rating}}",
+        miniComplete: "¡Mini sudoku resuelto!",
+        complete: "¡Sudoku resuelto!",
+        personalBest: "¡Récord personal!",
+        time: "Tiempo",
+        difficulty: "Dificultad",
+        hints: "Pistas",
+        mistakes: "Errores",
+        playFull: "Probar sudoku de 9×9",
+        newGame: "Nueva partida",
+        continue: "Continuar",
+        copied: "¡Resultado copiado al portapapeles!",
+        share: "Compartir resultado",
+        messages: {
+          brilliant: "¡Una solución brillante!",
+          amazing: "¡Increíble!",
+          fantastic: "¡Fantástico!",
+          outstanding: "¡Magnífico trabajo!",
+          excellent: "¡Excelente razonamiento!",
+        },
+      },
       nav: {
         home: "Inicio",
         howToPlay: "Cómo Jugar",

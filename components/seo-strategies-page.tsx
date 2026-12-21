@@ -173,7 +173,7 @@ export function SeoStrategiesPage({ locale }: SeoStrategiesPageProps) {
             <div className="rounded-lg border bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-gray-700">
                 <Grid3X3 className="h-4 w-4 text-blue-600" />
-                9x9 Sudoku
+                {locale === "zh" ? "9×9 数独" : locale === "es" ? "Sudoku 9×9" : "9x9 Sudoku"}
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {[

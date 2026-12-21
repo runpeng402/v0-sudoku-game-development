@@ -401,7 +401,7 @@ function SudokuGameContent() {
                   {formatTime(timer)}
                 </Badge>
                 <Badge variant={gameState.isComplete ? "default" : "secondary"}>
-                  {gameState.isComplete ? "Complete!" : difficulty}
+                  {gameState.isComplete ? t("game.complete") : t(`game.difficulty.${difficulty}`)}
                 </Badge>
               </div>
             </div>
@@ -595,7 +595,7 @@ function SudokuGameContent() {
             {gameState.isComplete && (
               <div className="text-center mt-4 p-4 bg-green-100 rounded-lg">
                 <p className="text-green-800 font-semibold text-lg">{t("game.congratulations")}</p>
-                <p className="text-green-600">Time: {formatTime(timer)}</p>
+                <p className="text-green-600">{t("celebration.time")}: {formatTime(timer)}</p>
               </div>
             )}
           </CardContent>

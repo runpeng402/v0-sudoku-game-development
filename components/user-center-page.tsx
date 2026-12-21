@@ -30,7 +30,7 @@ function UserCenterContent({ locale }: { locale: SeoLocale }) {
           <Link href={localizedPath(locale, "/")}>
             <Button variant="outline" className="flex items-center gap-2">
               <Home className="w-4 h-4" />
-              {t("home", "Home")}
+              {t("nav.home")}
             </Button>
           </Link>
         </div>
