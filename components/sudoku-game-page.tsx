@@ -12,10 +12,6 @@ import { I18nProvider } from "@/components/i18n-provider"
 import { HintSystem } from "@/components/hint-system"
 import { ThemeSelector } from "@/components/theme-selector"
 import { LanguageSelector } from "@/components/language-selector"
-import { authService, type User as UserProfile } from "@/services/auth-service"
-import { AuthModal } from "@/components/auth-modal"
-import { UserProfile as UserProfileComponent } from "@/components/user-profile"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { CelebrationModal } from "@/components/celebration-modal"
 import Link from "next/link"
 import { localizedPath, type SeoLocale } from "@/lib/seo-locales"
@@ -63,10 +59,6 @@ function SudokuGameContent() {
   const [teachingMode, setTeachingMode] = useState(false)
   const [hintHighlights, setHintHighlights] = useState<[number, number][]>([])
   const [possibleNumbers, setPossibleNumbers] = useState<{ [key: string]: number[] }>({})
-  const [currentUser, setCurrentUser] = useState<UserProfile | null>(null)
-  const [showAuthModal, setShowAuthModal] = useState(false)
-  const [authRequiredFor, setAuthRequiredFor] = useState<string>("")
-  const [showUserProfile, setShowUserProfile] = useState(false)
   const [showCelebration, setShowCelebration] = useState(false)
   const roundId = useRef("")
   const [hintRevision, setHintRevision] = useState(0)
@@ -83,13 +75,6 @@ function SudokuGameContent() {
 
   const isRTL = ready && i18n && ["ar", "he"].includes(i18n.language)
   const themeStyles = getThemeStyles(currentTheme)
-
-  useEffect(() => {
-    const user = authService.getCurrentUser()
-    if (user) {
-      setCurrentUser(user)
-    }
-  }, [])
 
   // Timer effect
   useEffect(() => {
@@ -163,7 +148,7 @@ function SudokuGameContent() {
   }
 
   // Generate new puzzle
-  function generateNewPuzzle(nextDifficulty = difficulty, player = currentUser) {
+  function generateNewPuzzle(nextDifficulty = difficulty) {
     const { puzzle, solution } = generateSudokuPuzzle(nextDifficulty)
     roundId.current = `puzzle_${Date.now()}_${Math.random().toString(36).slice(2)}`
     clearHintTimers()
@@ -196,11 +181,6 @@ function SudokuGameContent() {
     setHintsUsed(0)
     setHintHighlights([])
     setPossibleNumbers({})
-
-    // Start game session if user is authenticated
-    if (player) {
-      authService.startGameSession(roundId.current, nextDifficulty)
-    }
   }
 
   // Validate user input
@@ -220,12 +200,6 @@ function SudokuGameContent() {
     const isCorrect = value === null || validateCell(row, col, value)
     newErrors[row][col] = value !== null && !isCorrect
 
-    // Record move if user is authenticated
-    if (currentUser && value !== null) {
-      authService.recordMove(row, col, value, isCorrect)
-    }
-
-    // Check if puzzle is complete
     const isComplete = newUserGrid.every((row, r) =>
       row.every((cell, c) => cell !== null && cell === gameState.solution[r][c]),
     )
@@ -233,10 +207,6 @@ function SudokuGameContent() {
     if (isComplete) {
       setIsTimerRunning(false)
       setShowCelebration(true)
-      // End game session
-      if (currentUser) {
-        authService.completeGameSession(true)
-      }
     }
 
     setGameState((prev) => ({
@@ -316,7 +286,6 @@ function SudokuGameContent() {
     clearHintTimers()
     setShowCelebration(false)
     setHintRevision((revision) => revision + 1)
-    if (currentUser && roundId.current) authService.startGameSession(roundId.current, difficulty)
     setGameState((prev) => {
       let firstEmpty: [number, number] | null = null
       for (let r = 0; r < 9 && !firstEmpty; r++) {
@@ -352,20 +321,9 @@ function SudokuGameContent() {
     return "empty"
   }
 
-  const handleAuthSuccess = (user: UserProfile) => {
-    setShowAuthModal(false)
-    // Update user data
-    setCurrentUser(user)
-
-    // If authentication was required for a specific difficulty, set that difficulty
-    if (authRequiredFor === "medium" || authRequiredFor === "hard") {
-      generateNewPuzzle(authRequiredFor, user)
-    }
-  }
-
   // Generate initial puzzle on component mount
   useEffect(() => {
-    generateNewPuzzle("easy", authService.getCurrentUser())
+    generateNewPuzzle("easy")
   }, [])
 
   if (!ready) {
@@ -619,23 +577,6 @@ function SudokuGameContent() {
         }}
         gameType="full"
       />
-
-      {/* Auth Modal */}
-      <AuthModal
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        onSuccess={handleAuthSuccess}
-        requiredFor={authRequiredFor}
-      />
-
-      {/* User Profile Modal */}
-      {showUserProfile && currentUser && (
-        <Dialog open={showUserProfile} onOpenChange={setShowUserProfile}>
-          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
-            <UserProfileComponent user={currentUser} onClose={() => setShowUserProfile(false)} />
-          </DialogContent>
-        </Dialog>
-      )}
     </div>
   )
 }

@@ -150,7 +150,7 @@ export function StructuredData({ type, data }: StructuredDataProps) {
           contactPoint: {
             "@type": "ContactPoint",
             contactType: "Customer Service",
-            email: "support@sudokustudio.app",
+            url: "https://www.sudokustudio.app/contact",
             availableLanguage: ["English", "Chinese", "Spanish"],
           },
         }

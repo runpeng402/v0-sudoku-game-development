@@ -2,6 +2,16 @@
 const nextConfig = {
   async redirects() {
     return [
+      ...["", "/zh", "/es"].flatMap((prefix) =>
+        ["/login", "/user-center"].map((path) => ({
+          source: prefix + path,
+          destination: prefix || "/",
+          permanent: false,
+        })),
+      ),
+      { source: "/pricing", destination: "/sudoku-practice", permanent: false },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/terms-of-service", destination: "/terms", permanent: true },
       {
         source: "/how-to-play",
         destination: "/how-to-play-sudoku",

@@ -404,7 +404,7 @@ export function SudokuSolver() {
             <div className="mt-3 border-t border-blue-200 pt-2.5 text-xs text-slate-700">
               Want to spot <strong className="font-semibold">{stepExplanation.techniqueName}</strong> without a solver?{" "}
               <Link href="/sudoku-practice" className="font-semibold text-blue-700 underline hover:text-blue-900">
-                Practice 9 free interactive drills in our 90-Board Logic Training Pack →
+                Practice nine Sudoku techniques with interactive drills →
               </Link>
             </div>
           </div>

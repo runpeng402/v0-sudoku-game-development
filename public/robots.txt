@@ -7,8 +7,6 @@ Allow: /llms.txt
 
 Disallow: /admin/
 Disallow: /api/
-Disallow: /login
-Disallow: /user-center
 Disallow: /private/
 Disallow: /search
 Disallow: /*?*

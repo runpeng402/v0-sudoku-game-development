@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Download, Share2, Copy } from "lucide-react"
-import type { User, UserStats } from "@/services/auth-service"
+import type { User, UserStats } from "@/lib/legacy-profile-types"
 
 interface ShareImageGeneratorProps {
   user: User

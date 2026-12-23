@@ -21,25 +21,13 @@ import { SEOContent } from "@/components/seo-content"
 import { FeedbackSection } from "@/components/feedback-section"
 import { FloatingFeedbackButton } from "@/components/floating-feedback-button"
 import { StructuredData } from "@/components/structured-data"
-import { useState } from "react"
-import { AuthModal } from "@/components/auth-modal"
-import { authService } from "@/services/auth-service"
 import { MiniSudoku } from "@/components/mini-sudoku"
 import Link from "next/link"
 
 export function Homepage() {
   const { t } = useTranslation()
-  const [showAuthModal, setShowAuthModal] = useState(false)
-  const [authRequiredFor, setAuthRequiredFor] = useState<string>("")
 
   const handleDownloadCollection = (type: "kids" | "hard" | "special") => {
-    // Check if user is authenticated for downloads
-    if (!authService.canDownloadPuzzles()) {
-      setAuthRequiredFor("download")
-      setShowAuthModal(true)
-      return
-    }
-
     const collections = {
       kids: {
         name: t("collections.kidsTitle"),
@@ -377,8 +365,8 @@ export function Homepage() {
               <p className="text-gray-300 max-w-2xl mx-auto">
                 Move from playing to learning with focused guides, rules, printable puzzles, and strategies.
               </p>
-              <Link href="/pricing" className="mt-4 inline-block font-medium text-blue-300 underline underline-offset-4">
-                See training pricing
+              <Link href="/sudoku-practice" className="mt-4 inline-block font-medium text-blue-300 underline underline-offset-4">
+                Practice Sudoku techniques
               </Link>
             </div>
 
@@ -401,19 +389,6 @@ export function Homepage() {
 
         {/* Floating Feedback Button */}
         <FloatingFeedbackButton />
-
-        {/* Auth Modal */}
-        <AuthModal
-          isOpen={showAuthModal}
-          onClose={() => setShowAuthModal(false)}
-          onSuccess={(user) => {
-            setShowAuthModal(false)
-            if (authRequiredFor === "download") {
-              // Retry download after auth
-            }
-          }}
-          requiredFor={authRequiredFor}
-        />
       </div>
     </>
   )

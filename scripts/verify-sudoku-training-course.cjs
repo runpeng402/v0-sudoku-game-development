@@ -15,7 +15,7 @@ function load(name) {
 
 const { countSudokuSolutions, generateSudokuPuzzle } = load("sudoku-generator")
 const { reasoningCandidates, findCourseDeductions, hiddenSingleArea } = load("sudoku-reasoning")
-const { trainingModules, freeExerciseCount, paidExerciseCount } = load("sudoku-training-catalog")
+const { trainingModules } = load("sudoku-training-catalog")
 const kinds = ["preview", "guided", "guided", "variation", "variation", "variation", "variation",
   "distinction", "distinction", "independent", "independent"]
 const file = path.join(__dirname, "../lib/sudoku-training-course.json")
@@ -129,7 +129,7 @@ if (process.argv.includes("--generate")) {
 }
 
 const fixtures = JSON.parse(fs.readFileSync(file, "utf8"))
-assert.equal(fixtures.length, freeExerciseCount + paidExerciseCount)
+assert.equal(fixtures.length, trainingModules.length * kinds.length)
 assert.equal(new Set(fixtures.map(({ board }) => normalize(board.join("").split("").map(Number)))).size, fixtures.length)
 for (const module of trainingModules) {
   assert.deepEqual(fixtures.filter((exercise) => exercise.module === module.id).map(({ kind }) => kind), kinds)

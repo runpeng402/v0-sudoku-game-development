@@ -172,10 +172,10 @@ function LeaderboardContent() {
               <span className="text-sm">Strategies</span>
             </Button>
           </Link>
-          <Link href="/user-center">
+          <Link href="/daily-sudoku">
             <Button variant="outline" className="w-full h-16 flex flex-col items-center gap-1">
               <Users className="w-5 h-5" />
-              <span className="text-sm">My Profile</span>
+              <span className="text-sm">Daily Sudoku</span>
             </Button>
           </Link>
         </div>
@@ -339,14 +339,14 @@ function LeaderboardContent() {
                 Start Playing
               </Button>
             </Link>
-            <Link href="/user-center">
+            <Link href="/daily-sudoku">
               <Button
                 size="lg"
                 variant="outline"
                 className="text-lg px-8 py-4 text-white border-white hover:bg-white hover:text-blue-600"
               >
                 <Users className="w-5 h-5 mr-2" />
-                View My Stats
+                Try daily Sudoku
               </Button>
             </Link>
           </div>

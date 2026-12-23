@@ -163,7 +163,7 @@ function StrategiesContent() {
           <Link href="/sudoku-practice">
             <Button variant="outline" className="w-full h-14 flex flex-col items-center gap-1 border-blue-200 bg-blue-50/50 text-blue-800 hover:bg-blue-100">
               <Brain className="w-4 h-4" />
-              <span className="text-xs sm:text-sm font-semibold">90-Board Logic Drills</span>
+              <span className="text-xs sm:text-sm font-semibold">Sudoku Logic Drills</span>
             </Button>
           </Link>
           <Link href="/sudoku-solver">

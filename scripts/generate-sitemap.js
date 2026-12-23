@@ -34,9 +34,13 @@ const pages = [
   { path: "/sudoku-rules-pdf", locales: ["en"], files: ["app/sudoku-rules-pdf/page.tsx", "lib/printable-sudoku-pdf.ts"], priority: "0.7" },
   { path: "/sudoku-rules-bangla", locales: ["en"], files: ["app/sudoku-rules-bangla/page.tsx", "components/sudoku-rule-quiz.tsx"], priority: "0.7" },
   { path: "/es/sudoku-facil", locales: ["en"], files: ["app/es/sudoku-facil/page.tsx", "components/sudoku-easy-lesson.tsx", "lib/sudoku-easy-lesson.ts"], priority: "0.7" },
-  { path: "/sudoku-practice", locales: ["en"], files: ["app/sudoku-practice/page.tsx", "components/sudoku-training.tsx", "lib/sudoku-training-exercises.json"], priority: "0.8" },
+  { path: "/sudoku-practice", locales: ["en"], files: ["app/sudoku-practice/page.tsx", "components/sudoku-training.tsx", "lib/practice-lessons.ts", "lib/sudoku-training-course.json"], priority: "0.8" },
   { path: "/variants", locales: ["en"], files: ["app/variants/page.tsx", "components/variants-page.tsx"], priority: "0.6" },
   { path: "/articles", locales: ["en"], files: ["app/articles/page.tsx", "lib/articles.ts"], priority: "0.6" },
+  ...["about", "contact", "privacy", "terms"].map((name) => ({
+    path: "/" + name, locales: ["en", "zh", "es"],
+    files: ["components/site-information.tsx", "lib/site-information.ts"], priority: "0.3",
+  })),
   { path: "/sitemap", locales: ["en"], files: ["app/sitemap/page.tsx"], priority: "0.3" },
 ]
 

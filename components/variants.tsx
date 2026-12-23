@@ -8,8 +8,6 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Download, Grid, Puzzle, Printer, Target, Brain, Users, Heart } from "lucide-react"
 import { VariantDetailModal } from "./variant-detail-modal"
 import { generatePDFContent } from "@/lib/pdf-generator"
-import { AuthModal } from "@/components/auth-modal"
-import { authService } from "@/services/auth-service"
 
 interface VariantsProps {
   onNavigate?: (page: "home" | "play" | "how-to-play" | "strategies" | "articles" | "variants") => void
@@ -19,8 +17,6 @@ export function Variants({ onNavigate }: VariantsProps) {
   const { t } = useTranslation()
   const [selectedVariant, setSelectedVariant] = useState<any>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [showAuthModal, setShowAuthModal] = useState(false)
-  const [authRequiredFor, setAuthRequiredFor] = useState<string>("")
 
   const sudokuVariants = [
     {
@@ -129,13 +125,6 @@ export function Variants({ onNavigate }: VariantsProps) {
   }
 
   const handleGetPuzzles = (variantId: string) => {
-    // Check if user is authenticated for downloads
-    if (!authService.canDownloadPuzzles()) {
-      setAuthRequiredFor("download")
-      setShowAuthModal(true)
-      return
-    }
-
     // Generate actual PDF content with sudoku puzzles
     const puzzleCount = 5
     const variantTitle =
@@ -462,16 +451,6 @@ export function Variants({ onNavigate }: VariantsProps) {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onGetPuzzles={handleGetPuzzles}
-      />
-
-      {/* Auth Modal */}
-      <AuthModal
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        onSuccess={(user) => {
-          setShowAuthModal(false)
-        }}
-        requiredFor={authRequiredFor}
       />
     </div>
   )

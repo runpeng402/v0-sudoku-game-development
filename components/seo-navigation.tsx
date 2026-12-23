@@ -2,12 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Brain, BookOpen, CalendarDays, Grid, HelpCircle, Home, Printer, Target, UserCircle, Wand2 } from "lucide-react"
+import { Brain, BookOpen, CalendarDays, Grid, HelpCircle, Home, Printer, Target, Wand2 } from "lucide-react"
 import { homeCopy, localizedPath, pageCopy, type SeoLocale } from "@/lib/seo-locales"
 import { SeoLanguageLinks } from "@/components/seo-language-links"
 
 const translatedPages = new Set(["/", pageCopy.howToPlay.path, pageCopy.rules.path, pageCopy.printable.path,
-  "/strategies", "/play", "/login", "/user-center"])
+  "/strategies", "/play", "/about", "/contact", "/privacy", "/terms"])
 
 export function SeoNavigation() {
   const pathname = usePathname()
@@ -29,7 +29,6 @@ export function SeoNavigation() {
     { href: localizedPath(locale, pageCopy.howToPlay.path), label: copy.learn, icon: BookOpen },
     { href: localizedPath(locale, pageCopy.rules.path), label: locale === "en" ? "Rules" : copy.rules, icon: HelpCircle },
   ]
-  const accountLabel = locale === "zh" ? "账号" : locale === "es" ? "Cuenta" : "Account"
 
   return (
     <nav aria-label={locale === "zh" ? "主导航" : locale === "es" ? "Navegación principal" : "Main navigation"} className="border-b bg-white/95 print:hidden">
@@ -48,16 +47,7 @@ export function SeoNavigation() {
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <Link
-            href={localizedPath(locale, "/user-center")}
-            className="flex items-center gap-1 rounded border border-gray-200 px-2 py-0.5 text-xs font-medium text-gray-600 hover:border-blue-200 hover:text-blue-700"
-          >
-            <UserCircle className="h-3.5 w-3.5" />
-            {accountLabel}
-          </Link>
-          <SeoLanguageLinks locale={locale} path={translatedPages.has(path) ? path : "/"} />
-        </div>
+        <SeoLanguageLinks locale={locale} path={translatedPages.has(path) ? path : "/"} />
       </div>
     </nav>
   )

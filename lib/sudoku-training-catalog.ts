@@ -9,6 +9,3 @@ export const trainingModules = [
   { id: "wing", name: "XY-Wing", level: "Advanced", techniques: ["wing"] },
   { id: "mixed", name: "Mixed deductions", level: "Advanced", techniques: ["x-wing", "wing"] },
 ] as const
-
-export const freeExerciseCount = trainingModules.length
-export const paidExerciseCount = trainingModules.length * 10

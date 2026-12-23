@@ -68,6 +68,15 @@ const groups = [
       ["/articles/teaching-sudoku-to-kids", "Teaching Sudoku to Kids"],
     ],
   },
+  {
+    title: "About SudokuStudio",
+    links: [
+      ["/about", "About us"],
+      ["/contact", "Contact us"],
+      ["/privacy", "Privacy policy"],
+      ["/terms", "Terms of use"],
+    ],
+  },
 ]
 
 export default function HtmlSitemapPage() {

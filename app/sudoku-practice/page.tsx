@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { defaultOgImage } from "@/lib/seo-locales"
 import Link from "next/link"
-import { SudokuTrainingAccess } from "@/components/sudoku-training-access"
-import { trainingPaymentsEnabled } from "@/lib/sudoku-training-payments"
+import { SudokuTraining } from "@/components/sudoku-training"
+import { practiceLessons } from "@/lib/practice-lessons"
 
 const title = "Sudoku Practice Exercises: 9 Technique Modules"
 const description =
@@ -15,31 +15,22 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: "/sudoku-practice", type: "website", images: [defaultOgImage] },
 }
 
-export default function SudokuPracticePage() {
-  const paymentsEnabled = trainingPaymentsEnabled()
+export default function SudokuPracticePage({ searchParams }: { searchParams: { topic?: string } }) {
+  const topic = practiceLessons.find((lesson) => lesson.topic.id === searchParams.topic)?.topic.id
 
   return (
     <main className="mx-auto max-w-4xl space-y-5 px-4 py-5 sm:py-6">
       <header className="space-y-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="text-balance text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-            Sudoku Practice Exercises (9 Technique Modules)
-          </h1>
-          {paymentsEnabled && (
-            <Link href="/pricing" className="text-sm font-semibold text-blue-700 underline">
-              Unlock all 90 boards →
-            </Link>
-          )}
-        </div>
+        <h1 className="text-balance text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+          Sudoku Practice Exercises (9 Technique Modules)
+        </h1>
         <p className="text-sm leading-6 text-slate-700">
-          {paymentsEnabled
-            ? "Start with 9 free exercises (1 per module). Unlock the full 90-board pack across Beginner, Intermediate, and Advanced levels. "
-            : "Work through 9 free interactive exercises, one in each technique module from Naked Singles to XY-Wing. "}
+          Work through {practiceLessons.length} free interactive exercises across nine techniques, from Naked Singles to XY-Wing.
           Place digits or eliminate candidates directly on the board below.
         </p>
       </header>
 
-      <SudokuTrainingAccess />
+      <SudokuTraining key={topic} lessons={practiceLessons} resumeTopic={topic} />
 
       <section aria-labelledby="techniques" className="max-w-2xl space-y-4 leading-7 text-slate-700">
         <h2 id="techniques" className="text-2xl font-semibold text-slate-950">Beginner techniques</h2>

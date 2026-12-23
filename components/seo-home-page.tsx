@@ -77,7 +77,7 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
                   className="inline-flex items-center rounded border border-blue-200 bg-white px-2.5 py-1 font-medium text-blue-700 hover:bg-blue-50"
                 >
                   <Brain className="mr-1 h-3.5 w-3.5" />
-                  {locale === "zh" ? "技巧闯关训练" : locale === "es" ? "Práctica de técnicas" : "90-Board Logic Drills"}
+                  {locale === "zh" ? "技巧闯关训练" : locale === "es" ? "Práctica de técnicas" : "Sudoku Logic Drills"}
                 </Link>
                 <Link
                   href={localizedPath(locale, pageCopy.printable.path)}
@@ -161,9 +161,9 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
           </div>
         </section>
       </main>
-      <footer className="border-t px-4 py-8 text-center text-sm text-gray-500">
+      <div className="text-center text-sm text-gray-500 print:hidden">
         {locale === "en" && (
-          <nav aria-label="Footer" className="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t px-4 py-5">
             <Link href="/play" className="hover:text-blue-700">Play Sudoku</Link>
             <Link href="/daily-sudoku" className="hover:text-blue-700">Daily Sudoku</Link>
             <Link href="/sudoku-solver" className="hover:text-blue-700">Solver</Link>
@@ -177,8 +177,7 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
             <Link href="/sitemap" className="hover:text-blue-700">Sitemap</Link>
           </nav>
         )}
-        © {new Date().getFullYear()} SudokuStudio
-      </footer>
+      </div>
     </div>
   )
 }

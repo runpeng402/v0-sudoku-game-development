@@ -12,10 +12,9 @@ function trackTraining(event: string, properties: Record<string, string | number
   analytics.gtag?.("event", event, properties)
 }
 
-export function SudokuTraining({ lessons, resumeTopic, onTopicChange }: {
+export function SudokuTraining({ lessons, resumeTopic }: {
   lessons: TrainingExercise[]
   resumeTopic?: string
-  onTopicChange?: (topic: TrainingExercise["topic"]["id"]) => void
 }) {
   const [index, setIndex] = useState(() => Math.max(0, lessons.findIndex((lesson) => lesson.topic.id === resumeTopic)))
   const [hint, setHint] = useState(false)
@@ -68,7 +67,6 @@ export function SudokuTraining({ lessons, resumeTopic, onTopicChange }: {
   }
 
   function advance(next: number, focusHeading = true) {
-    if (lessons[next]) onTopicChange?.(lessons[next].topic.id)
     if (next === lessons.length) trackTraining("sudoku_training_list_end", { exercise_count: lessons.length })
     if (next === 0) setStarted(false)
     setIndex(next)
@@ -89,7 +87,7 @@ export function SudokuTraining({ lessons, resumeTopic, onTopicChange }: {
   }
   const choices = exercise?.choices && !eliminated ? exercise.choices : Array.from({ length: 9 }, (_, index) => index + 1)
   const exerciseLabels = {
-    preview: "Free sample",
+    preview: "Technique exercise",
     guided: "Guided practice",
     variation: "Variation",
     distinction: "Compare two choices",
