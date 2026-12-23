@@ -356,6 +356,11 @@ export default function PrintableTopicPage({ params }: { params: { topic: string
               ))}
             </ol>
             <p className="mt-4">
+              Printed sheets are handy for screen-free practice, classroom worksheets, travel, or anyone who prefers a
+              larger grid. If an answer disagrees with yours, compare only the row, column or box where you think the
+              mistake happened, then go back to solving instead of reading ahead.
+            </p>
+            <p className="mt-4">
               New to Sudoku? Start with the <Link href="/how-to-play-sudoku" className={link}>beginner guide</Link> and
               the <Link href="/sudoku-rules" className={link}>rules</Link>, then come back for more sheets.
             </p>

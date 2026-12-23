@@ -19,12 +19,22 @@ const nextConfig = {
       },
       {
         source: "/articles/beginner-guide",
-        destination: "/articles/beginner-sudoku-guide",
+        destination: "/how-to-play-sudoku",
+        permanent: true,
+      },
+      {
+        source: "/articles/beginner-sudoku-guide",
+        destination: "/how-to-play-sudoku",
         permanent: true,
       },
       {
         source: "/articles/printable-puzzles",
-        destination: "/articles/printable-sudoku-with-answers",
+        destination: "/printable-sudoku/with-answers",
+        permanent: true,
+      },
+      {
+        source: "/articles/printable-sudoku-with-answers",
+        destination: "/printable-sudoku/with-answers",
         permanent: true,
       },
       {

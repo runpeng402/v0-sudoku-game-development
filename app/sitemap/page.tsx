@@ -62,9 +62,8 @@ const groups = [
     title: "Community and Content",
     links: [
       ["/articles", "Sudoku Articles"],
-      ["/articles/beginner-sudoku-guide", "Beginner Sudoku Guide"],
-      ["/articles/printable-sudoku-with-answers", "Printable Sudoku with Answers"],
       ["/articles/basic-sudoku-strategies", "Basic Sudoku Strategies"],
+      ["/printable-sudoku/with-answers", "Printable Sudoku with Answers"],
       ["/articles/teaching-sudoku-to-kids", "Teaching Sudoku to Kids"],
     ],
   },

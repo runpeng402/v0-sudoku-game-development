@@ -33,7 +33,7 @@ const pages = [
   { path: "/159-sudoku-rule", locales: ["en"], files: ["app/159-sudoku-rule/page.tsx", "components/sudoku-rule-quiz.tsx"], priority: "0.7" },
   { path: "/sudoku-rules-pdf", locales: ["en"], files: ["app/sudoku-rules-pdf/page.tsx", "lib/printable-sudoku-pdf.ts"], priority: "0.7" },
   { path: "/sudoku-rules-bangla", locales: ["en"], files: ["app/sudoku-rules-bangla/page.tsx", "components/sudoku-rule-quiz.tsx"], priority: "0.7" },
-  { path: "/es/sudoku-facil", locales: ["en"], files: ["app/es/sudoku-facil/page.tsx", "components/sudoku-easy-lesson.tsx", "lib/sudoku-easy-lesson.ts"], priority: "0.7" },
+  { path: "/es/sudoku-facil", single: true, files: ["app/es/sudoku-facil/page.tsx", "components/sudoku-easy-lesson.tsx", "lib/sudoku-easy-lesson.ts"], priority: "0.7" },
   { path: "/sudoku-practice", locales: ["en"], files: ["app/sudoku-practice/page.tsx", "components/sudoku-training.tsx", "lib/practice-lessons.ts", "lib/sudoku-training-course.json"], priority: "0.8" },
   { path: "/variants", locales: ["en"], files: ["app/variants/page.tsx", "components/variants-page.tsx"], priority: "0.6" },
   { path: "/articles", locales: ["en"], files: ["app/articles/page.tsx", "lib/articles.ts"], priority: "0.6" },
@@ -65,8 +65,21 @@ function localeFile(locale, file) {
   return locale === "en" || !file.startsWith("app/") ? file : file.replace(/^app\//, `app/${locale}/`)
 }
 
-const entries = pages.flatMap((page) =>
-  page.locales
+const entries = pages.flatMap((page) => {
+  // Single-language pages that already live under a locale prefix (e.g. /es/sudoku-facil):
+  // emit exactly one <loc>, no hreflang alternates.
+  if (page.single) {
+    const files = (page.files || []).filter((file) => fs.existsSync(path.join(root, file)))
+    const lastmod = page.lastmod || lastModified(files)
+    return [[
+      "  <url>",
+      `    <loc>${url(page.path)}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      `    <priority>${page.priority}</priority>`,
+      "  </url>",
+    ].join("\n")]
+  }
+  return page.locales
     .filter((locale) => !retiredPaths.has(localized(locale, page.path)))
     .map((locale) => {
     const files = page.files
@@ -88,8 +101,8 @@ const entries = pages.flatMap((page) =>
       `    <priority>${locale === "en" ? page.priority : (Number(page.priority) - 0.1).toFixed(1)}</priority>`,
       "  </url>",
     ].join("\n")
-  }),
-)
+  })
+})
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

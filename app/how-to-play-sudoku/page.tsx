@@ -163,7 +163,7 @@ export default function HowToPlaySudokuPage() {
             <h2>How to start a Sudoku puzzle</h2>
             <ol>
               <li>Choose an easy puzzle. Easy puzzles give more numbers and need only the two methods below.</li>
-              <li>Look for the busiest row, column or box. The more numbers it has, the fewer options remain.</li>
+              <li>Look for the busiest row, column or box (often a box with six or more given numbers). The more numbers it has, the fewer options remain.</li>
               <li>Use Method 1 or Method 2 to find a square with only one possible digit.</li>
               <li>Write it in, then look at the same row, column and box again. Each new number unlocks the next.</li>
             </ol>
