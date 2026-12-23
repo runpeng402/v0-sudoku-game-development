@@ -161,23 +161,6 @@ export function SeoHomePage({ locale }: SeoHomePageProps) {
           </div>
         </section>
       </main>
-      <div className="text-center text-sm text-gray-500 print:hidden">
-        {locale === "en" && (
-          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t px-4 py-5">
-            <Link href="/play" className="hover:text-blue-700">Play Sudoku</Link>
-            <Link href="/daily-sudoku" className="hover:text-blue-700">Daily Sudoku</Link>
-            <Link href="/sudoku-solver" className="hover:text-blue-700">Solver</Link>
-            <Link href="/how-to-play-sudoku" className="hover:text-blue-700">How to Play</Link>
-            <Link href="/sudoku-rules" className="hover:text-blue-700">Rules</Link>
-            <Link href="/strategies" className="hover:text-blue-700">Strategies</Link>
-            <Link href="/sudoku-practice" className="hover:text-blue-700">Practice</Link>
-            <Link href="/printable-sudoku" className="hover:text-blue-700">Printable</Link>
-            <Link href="/variants" className="hover:text-blue-700">Variants</Link>
-            <Link href="/articles" className="hover:text-blue-700">Articles</Link>
-            <Link href="/sitemap" className="hover:text-blue-700">Sitemap</Link>
-          </nav>
-        )}
-      </div>
     </div>
   )
 }

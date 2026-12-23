@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, Calendar, Clock } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { ToolCta } from "@/components/tool-cta"
 import { articles, articleUrl, getArticle } from "@/lib/articles"
 
 type Props = {
@@ -126,6 +127,8 @@ export default function ArticleDetailPage({ params }: Props) {
           <p className="mt-6 text-lg leading-8 text-gray-700">{article.description}</p>
         </div>
       </section>
+
+      <ToolCta showPractice={article.slug === "basic-sudoku-strategies"} />
 
       <article className="px-4 py-12">
         <div className="prose prose-slate mx-auto max-w-3xl">

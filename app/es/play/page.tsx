@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "https://www.sudokustudio.app/es/play",
     languages: {
       en: "https://www.sudokustudio.app/play",
+      zh: "https://www.sudokustudio.app/zh/play",
       es: "https://www.sudokustudio.app/es/play",
       "x-default": "https://www.sudokustudio.app/play",
     },

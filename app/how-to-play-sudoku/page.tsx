@@ -4,6 +4,7 @@ import { CheckCircle, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SudokuBeginnerLesson } from "@/components/sudoku-beginner-lesson"
 import { TeachingBoard, classicPuzzle } from "@/components/teaching-board"
+import { ToolCta } from "@/components/tool-cta"
 import { localizedAlternates, defaultOgImage } from "@/lib/seo-locales"
 import { techniqueGuides } from "@/lib/technique-guides"
 
@@ -119,6 +120,8 @@ export default function HowToPlaySudokuPage() {
           </div>
         </div>
       </section>
+
+      <ToolCta />
 
       <section className="px-4 py-12">
         <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[220px_1fr]">

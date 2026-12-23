@@ -34,6 +34,43 @@ type AnalyticsWindow = Window & {
   "ga-disable-G-R4JL9PF838"?: boolean
 }
 
+const productLinks: Record<SeoLocale, { href: string; label: string }[]> = {
+  en: [
+    { href: "/play", label: "Play Sudoku" },
+    { href: "/daily-sudoku", label: "Daily Sudoku" },
+    { href: "/sudoku-solver", label: "Sudoku Solver" },
+    { href: "/sudoku-practice", label: "Practice" },
+    { href: "/printable-sudoku", label: "Printable PDF" },
+    { href: "/how-to-play-sudoku", label: "How to Play" },
+    { href: "/sudoku-rules", label: "Rules" },
+    { href: "/strategies", label: "Strategies" },
+    { href: "/variants", label: "Variants" },
+    { href: "/articles", label: "Articles" },
+    { href: "/sitemap", label: "Sitemap" },
+  ],
+  es: [
+    { href: "/es/play", label: "Jugar Sudoku" },
+    { href: "/es/sudoku-facil", label: "Sudoku fácil" },
+    { href: "/es/printable-sudoku", label: "Sudoku imprimible" },
+    { href: "/es/how-to-play-sudoku", label: "Cómo jugar" },
+    { href: "/es/sudoku-rules", label: "Reglas" },
+    { href: "/es/strategies", label: "Estrategias" },
+  ],
+  zh: [
+    { href: "/zh/play", label: "开始数独" },
+    { href: "/zh/printable-sudoku", label: "可打印数独" },
+    { href: "/zh/how-to-play-sudoku", label: "数独怎么玩" },
+    { href: "/zh/sudoku-rules", label: "数独规则" },
+    { href: "/zh/strategies", label: "数独策略" },
+  ],
+}
+
+const productNavLabel: Record<SeoLocale, string> = {
+  en: "Sudoku tools and guides",
+  es: "Herramientas y guías de Sudoku",
+  zh: "数独工具与教程",
+}
+
 function removeAnalyticsCookies() {
   try {
     for (const entry of document.cookie.split(";")) {
@@ -119,7 +156,14 @@ export function SiteFooter() {
   const button = "rounded-md border border-slate-400 bg-white px-3 py-2 font-medium text-slate-900 hover:border-blue-700 hover:text-blue-700"
   return (
     <footer lang={htmlLangByLocale[locale]} className="border-t border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-600 print:hidden">
-      <nav className="flex flex-wrap justify-center gap-x-5 gap-y-3" aria-label="SudokuStudio">
+      <nav className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-5 gap-y-2" aria-label={productNavLabel[locale]}>
+        {productLinks[locale].map((link) => (
+          <Link key={link.href} href={link.href} className="hover:text-blue-700 hover:underline">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+      <nav className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-3" aria-label="SudokuStudio">
         {infoPages.map((page) => (
           <Link key={page} href={localizedPath(locale, "/" + page)} className="hover:text-blue-700 hover:underline">
             {infoTitles[locale][page]}
