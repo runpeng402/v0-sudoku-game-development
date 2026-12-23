@@ -10,18 +10,18 @@ import { htmlLangByLocale, localizedPath, type SeoLocale } from "@/lib/seo-local
 const messages = {
   en: {
     settings: "Cookie settings", off: "Analytics off", on: "Analytics on",
-    body: "We save daily progress on this device. May we use optional Google Analytics cookies to see which puzzles and lessons people use?",
-    allow: "Allow analytics", decline: "Essential only", temporary: "Your browser could not save this choice for future visits.",
+    body: "We save daily progress on this device. Google Analytics is on by default on regular pages (never on kids' or admin pages) to see which puzzles and lessons people use. You can turn it off for this browser at any time.",
+    allow: "Keep analytics on", decline: "Turn off analytics", temporary: "Your browser could not save this choice for future visits.",
   },
   zh: {
     settings: "Cookie 设置", off: "统计已关闭", on: "统计已开启",
-    body: "每日进度保存在本机。是否允许使用可选的 Google Analytics Cookie，帮助我们了解哪些题目和教程有人使用？",
-    allow: "允许统计", decline: "仅限必要功能", temporary: "浏览器无法为下次访问保存此选择。",
+    body: "每日进度保存在本机。常规页面默认启用 Google Analytics（儿童页面和后台不会加载），用于了解哪些题目和教程有人使用。你随时可以在本浏览器中关闭统计。",
+    allow: "保持开启", decline: "关闭统计", temporary: "浏览器无法为下次访问保存此选择。",
   },
   es: {
     settings: "Configurar cookies", off: "Estadísticas desactivadas", on: "Estadísticas activadas",
-    body: "Guardamos tu progreso diario en este dispositivo. ¿Permites las cookies opcionales de Google Analytics para saber qué ejercicios y guías se usan?",
-    allow: "Permitir estadísticas", decline: "Solo esenciales", temporary: "El navegador no pudo guardar tu elección para futuras visitas.",
+    body: "Guardamos tu progreso diario en este dispositivo. Google Analytics está activado por defecto en las páginas normales (nunca en páginas infantiles ni de administración) para saber qué ejercicios y guías se usan. Puedes desactivarlo en este navegador cuando quieras.",
+    allow: "Mantener activado", decline: "Desactivar estadísticas", temporary: "El navegador no pudo guardar tu elección para futuras visitas.",
   },
 }
 
@@ -104,22 +104,25 @@ export function SiteFooter() {
     : path.startsWith("/es/") || path === "/es" ? "es" : "en"
   const copy = messages[locale]
   const [choice, setChoice] = useState<Choice>(null)
+  const [ready, setReady] = useState(false)
   const [editing, setEditing] = useState<boolean | null>(null)
   const [temporary, setTemporary] = useState(false)
-  const excluded = path.includes("kids") || path.startsWith("/admin/")
-  const analytics = choice === "allow" && !excluded
-  const expanded = editing ?? (choice === null && !excluded)
+  const excluded = path.toLowerCase().includes("kids") || path === "/admin" || path.startsWith("/admin/")
+  // Opt-out: analytics loads by default on regular pages unless the visitor turned it off.
+  const analytics = ready && choice !== "deny" && !excluded
+  const expanded = editing ?? false
 
   useEffect(() => {
     function readChoice() {
       try {
         const saved = localStorage.getItem(storageKey)
         const next = saved === "allow" || saved === "deny" ? saved : null
-        if (next !== "allow") removeAnalyticsCookies()
+        if (next === "deny") removeAnalyticsCookies()
         setChoice(next)
       } catch {
         setChoice(null)
       }
+      setReady(true)
     }
     try {
       // The retired profile could contain a password in the email field.
@@ -181,10 +184,10 @@ export function SiteFooter() {
         </div>
       </div>
       <p role="status" className="mt-4 text-xs">
-        {choice && (choice === "allow" ? copy.on : copy.off)} {temporary && copy.temporary}
+        {ready && !excluded && (analytics ? copy.on : copy.off)} {temporary && copy.temporary}
       </p>
       <p className="mt-2 text-xs">© {new Date().getFullYear()} SudokuStudio</p>
-      {analytics && <Script src={"https://www.googletagmanager.com/gtag/js?id=" + measurementId} strategy="afterInteractive" />}
+      {analytics && <Script id="ga4-gtag" src={"https://www.googletagmanager.com/gtag/js?id=" + measurementId} strategy="afterInteractive" />}
     </footer>
   )
 }

@@ -35,6 +35,13 @@ export const RETIRED_410_URLS: RetiredUrlRecord[] = [
     retiredAt: "2026-12-17",
     reason: "Deleted thin AI filler article (zero search intent, previously soft-301'd to /articles hub).",
   },
+  ...["", "/es", "/zh"].flatMap((prefix) =>
+    ["/login", "/user-center"].map((path) => ({
+      path: prefix + path,
+      retiredAt: "2026-12-23",
+      reason: "Removed account/login system; this page no longer exists.",
+    })),
+  ),
 ]
 
 export const RETIRED_410_PATH_SET = new Set(RETIRED_410_URLS.map((item) => item.path))

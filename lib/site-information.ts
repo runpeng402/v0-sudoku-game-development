@@ -31,11 +31,11 @@ export const infoCopy: Record<SeoLocale, Record<InfoPage, PageCopy>> = {
       ],
     },
     privacy: {
-      intro: "You can play, practice and print without signing in. Optional analytics is off until you allow it.",
+      intro: "You can play, practice and print without signing in. Analytics is on by default on regular pages and can be turned off at any time.",
       sections: [
         ["On this device", "We use browser storage to remember your daily board, notes, time, hints and cookie choice. These stay in this browser until cleared or replaced. Clearing site data removes saved progress and resets your choice. This version removes the previous local profile when you revisit."],
         ["Delivering the site", "Our hosting provider, Vercel, processes requests such as your IP address, browser details, requested URL and time to deliver pages, generate downloads and help diagnose errors. A puzzle you enter in the solver is processed in your browser."],
-        ["Optional Google Analytics", "If allowed, Google Analytics uses cookies such as _ga and identifiers to measure visits, device information and interactions such as starting an exercise or using a hint. We use these reports to improve the site. We do not send your puzzle grid as an analytics event. Change your choice at any time under Cookie settings in the footer. Turning it off stops future measurement on this browser."],
+        ["Google Analytics", "Google Analytics is on by default on regular pages to measure visits, device information and interactions such as starting an exercise or using a hint. It is never loaded on kids' pages or in the admin area. If you turn analytics off under Cookie settings in the footer, we stop future measurement in this browser and clear its analytics cookies. Advertising storage and ad personalization remain disabled. We do not send your puzzle grid as an analytics event."],
         ["Advertising", "This version verifies the site with Google AdSense but does not request ads. If ads are enabled in future, Google and other providers may read or set cookies or use IP addresses, identifiers and web beacons to deliver and measure ads. Where permitted, advertising cookies can personalize ads based on visits to this and other sites. You can manage personalization in Google’s ad settings."],
         ["Children and contact", "Parents and teachers can download worksheets without sharing a child’s details. We do not ask children to submit personal information. Feedback sent through GitHub is public and subject to GitHub’s privacy practices. Please use the contact page for general privacy questions and avoid posting personal data."],
       ],
@@ -69,11 +69,11 @@ export const infoCopy: Record<SeoLocale, Record<InfoPage, PageCopy>> = {
       ],
     },
     privacy: {
-      intro: "玩数独、做练习和打印都无需登录。可选的访问统计默认关闭，同意后才启用。",
+      intro: "玩数独、做练习和打印都无需登录。常规页面默认启用访问统计，你可以随时在页脚关闭。",
       sections: [
         ["本机存储", "浏览器会保存每日棋盘、笔记、计时、提示次数和 Cookie 偏好，直至清除或覆盖。清除本站数据会同时移除进度并重置偏好。再次访问时，此版本会移除旧版本保存在本机的个人资料。"],
         ["网站运行", "托管服务商 Vercel 会处理 IP 地址、浏览器信息、请求网址和时间，用于提供网页、生成下载文件和排查故障。你输入解题器的棋盘在浏览器内处理。"],
-        ["可选的 Google Analytics 统计", "同意后，Google Analytics 会使用 _ga 等 Cookie 和标识符，统计访问、设备信息、开始练习或使用提示等操作，帮助我们改进网站。我们不会把棋盘内容作为统计事件发送。你随时可以在页脚的 Cookie 设置中关闭统计，停止这个浏览器后续的统计。"],
+        ["Google Analytics 统计", "常规页面默认启用 Google Analytics，用于统计访问、设备信息、开始练习或使用提示等操作，帮助我们改进网站。儿童页面和后台区域不会加载统计脚本。你随时可以在页脚的 Cookie 设置中关闭统计，关闭后这个浏览器不再进行后续统计，并会清理其统计 Cookie。广告存储与个性化始终保持关闭。我们不会把棋盘内容作为统计事件发送。"],
         ["广告", "此版本仅用 Google AdSense 验证站点，不请求广告。将来如启用广告，Google 和其他供应商可能会读写 Cookie，或使用 IP 地址、标识符和网络信标投放及衡量广告。在获得许可的情况下，广告 Cookie 可根据你对本站及其他网站的访问提供个性化广告。你可以在 Google 广告设置中管理个性化选项。"],
         ["儿童与反馈", "家长和老师下载练习纸时无需提供儿童资料。我们不会要求儿童提交个人信息。通过 GitHub 发布的反馈是公开的，适用 GitHub 的隐私政策。一般隐私问题可通过联系页面提出，请勿公开个人资料。"],
       ],
@@ -107,11 +107,11 @@ export const infoCopy: Record<SeoLocale, Record<InfoPage, PageCopy>> = {
       ],
     },
     privacy: {
-      intro: "Puedes jugar, practicar e imprimir sin iniciar sesión. Las estadísticas opcionales están desactivadas hasta que las aceptes.",
+      intro: "Puedes jugar, practicar e imprimir sin iniciar sesión. Las estadísticas están activadas por defecto en las páginas normales y puedes desactivarlas cuando quieras.",
       sections: [
         ["En este dispositivo", "El navegador guarda el tablero diario, las notas, el tiempo, las pistas y tu elección de cookies hasta que se borren o se reemplacen. Borrar los datos del sitio elimina el progreso y restablece tu elección. Esta versión elimina el antiguo perfil local cuando vuelves al sitio."],
         ["Funcionamiento del sitio", "Nuestro proveedor de alojamiento, Vercel, procesa la dirección IP, datos del navegador, la URL solicitada y la hora para servir páginas, generar descargas y diagnosticar errores. El solucionador procesa el tablero en tu navegador."],
-        ["Google Analytics opcional", "Si lo permites, Google Analytics usa cookies como _ga e identificadores para medir visitas, datos del dispositivo y acciones como iniciar un ejercicio o pedir una pista. Usamos los informes para mejorar el sitio. No enviamos la cuadrícula como evento. Puedes desactivar la medición futura en este navegador desde la configuración de cookies al pie de página."],
+        ["Google Analytics", "Google Analytics está activado por defecto en las páginas normales para medir visitas, datos del dispositivo y acciones como iniciar un ejercicio o pedir una pista. Nunca se carga en páginas infantiles ni en el área de administración. Si desactivas las estadísticas en la configuración de cookies al pie de página, dejamos de medir en este navegador y borramos sus cookies de analítica. El almacenamiento y la personalización de anuncios permanecen desactivados. No enviamos la cuadrícula como evento."],
         ["Publicidad", "Esta versión utiliza Google AdSense para verificar el sitio sin solicitar anuncios. Si activamos publicidad, Google y otros proveedores podrán leer o guardar cookies y usar direcciones IP, identificadores o balizas web para mostrar y medir anuncios. Cuando esté permitido, las cookies publicitarias podrán personalizar anuncios según tus visitas a este y otros sitios. Puedes gestionar la personalización en los ajustes de Google."],
         ["Menores y contacto", "Las familias y docentes pueden descargar hojas sin facilitar datos de menores. No pedimos datos personales a los niños. Las incidencias de GitHub son públicas y se rigen por su política de privacidad. Para consultas generales, usa la página de contacto sin publicar datos personales."],
       ],
