@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   // Verify ownership without requesting ads on game, children’s or error pages.
   other: { "google-adsense-account": "ca-pub-3643336601680114" },
   applicationName: "SudokuStudio",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   openGraph: {
     siteName: "SudokuStudio",
     type: "website",

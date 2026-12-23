@@ -8,9 +8,9 @@ import { localizedAlternates, defaultOgImage } from "@/lib/seo-locales"
 import { techniqueGuides } from "@/lib/technique-guides"
 
 const url = "https://www.sudokustudio.app/how-to-play-sudoku"
-const title = "How to Play Sudoku: Step-by-Step Guide for Beginners"
+const title = "How to Play & Solve Sudoku for Beginners (Interactive Guide)"
 const description =
-  "Learn how to play Sudoku in 10 minutes: the 3 rules, key terms, two beginner methods with board examples, common mistakes and a free interactive lesson."
+  "Learn how to play and solve Sudoku step by step in 5 minutes. Master the 3 basic rules, visual beginner tricks, and practice on a free interactive board."
 
 export const metadata: Metadata = {
   title,
@@ -106,7 +106,7 @@ export default function HowToPlaySudokuPage() {
 
       <section className="border-b bg-slate-50 px-4 py-8 sm:py-10">
         <div className="mx-auto max-w-5xl">
-          <h1 className="text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">How to Play Sudoku: A Beginner&apos;s Guide</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">How to Play and Solve Sudoku: Step-by-Step Beginner&apos;s Guide</h1>
           <p className="mt-3 max-w-3xl text-base leading-7 text-gray-700">
             Sudoku is a logic puzzle on a 9×9 grid. Fill the empty squares with the digits 1 to 9 so that no digit
             repeats in any row, column, or 3×3 box. Try your first real move on the interactive board right below:

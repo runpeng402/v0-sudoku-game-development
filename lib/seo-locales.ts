@@ -102,10 +102,10 @@ export const homeCopy = {
     ],
   },
   es: {
-    title: "Sudoku gratis en línea: juega fácil a difícil con pistas | SudokuStudio",
+    title: "Jugar Sudoku Online Gratis: Fácil a Difícil con Pistas",
     description:
-      "Juega Sudoku gratis en línea con niveles fácil, medio y difícil. Sin descargas, con pistas, reglas y puzzles imprimibles.",
-    h1: "Sudoku gratis en línea",
+      "Juega Sudoku online gratis sin registro ni descargas. Niveles fácil, medio y difícil con pistas paso a paso y puzzles en PDF imprimibles con respuestas.",
+    h1: "Jugar Sudoku Online Gratis",
     subtitle: "Juega Sudoku gratis: niveles fácil, medio y difícil con pistas y guías para principiantes. Sin registro y sin descargas.",
     intro:
       "SudokuStudio es el lugar más limpio para jugar Sudoku gratis en línea: empieza con puzzles fáciles, aprende las reglas, practica técnicas y descarga hojas imprimibles con respuestas.",

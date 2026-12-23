@@ -8,15 +8,15 @@ import { localizedAlternates, defaultOgImage } from "@/lib/seo-locales"
 const url = "https://www.sudokustudio.app/printable-sudoku"
 
 export const metadata: Metadata = {
-  title: "Printable Sudoku Puzzles PDF: Free Easy to Hard Puzzles",
+  title: "Free Printable Sudoku PDF: Easy to Hard (With Answers)",
   description:
-    "Get free printable Sudoku puzzles for easy, medium, and hard levels. Download practice sheets with answers and large-print options.",
+    "Download free printable Sudoku PDF sheets with answer keys. Choose easy, medium, hard, or senior large-print puzzles—instant PDF download, no sign-up.",
   alternates: localizedAlternates("en", "/printable-sudoku"),
   openGraph: {
     images: [defaultOgImage],
-    title: "Printable Sudoku Puzzles PDF: Free Easy to Hard Puzzles",
+    title: "Free Printable Sudoku PDF: Easy to Hard (With Answers)",
     description:
-      "Free printable Sudoku collections for home, classroom, and offline practice.",
+      "Download free printable Sudoku PDF sheets with answer keys. Choose easy, medium, hard, or senior large-print puzzles—instant PDF download, no sign-up.",
     url,
     type: "article",
   },
@@ -30,7 +30,7 @@ export default function PrintableSudokuPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-2xl">
               <h1 className="text-3xl font-bold tracking-tight text-gray-950 sm:text-4xl">
-                Printable Sudoku Puzzles PDF (Free with Answers)
+                Free Printable Sudoku Puzzles PDF (With Answers)
               </h1>
               <p className="mt-2 text-base leading-7 text-gray-700">
                 Instant vector PDF downloads for home, classroom, and senior centers. Every sheet includes a full answer
